@@ -97,16 +97,63 @@ svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
 .cover{padding-top:0;padding-bottom:0}
 .cover .in{min-height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-block:40px 110px}
 .cover svg{width:100%;height:auto;max-height:66vh}
-.pill{display:inline-flex;gap:8px;align-items:center;background:color-mix(in srgb,#fff 16%,transparent);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.pill{justify-self:start;display:inline-flex;gap:8px;align-items:center;background:color-mix(in srgb,#fff 16%,transparent);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
 .pill i{width:9px;height:9px;border-radius:50%;background:var(--pink)}
 ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 ol.steps li{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:5px solid var(--blue)}
 ol.steps li:nth-child(2){border-top-color:var(--pink)}
 ol.steps li:nth-child(3){border-top-color:var(--blued)}
 ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
-@media(max-width:1000px){.mini{display:flex}.sim{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.grid2,.cover .in{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:30px}.node{margin-right:0}.node:not(:last-child)::after{right:auto;left:40px;top:auto;bottom:-27px;width:3px;height:24px}.node:not(:last-child)::before{right:auto;left:34.5px;top:auto;bottom:-33px;border:7.5px solid transparent;border-top:9px solid var(--pink);transform:none}ol.steps{grid-template-columns:minmax(0,1fr)}.cover svg{max-height:40vh}.ttl{display:none}}
+@media(max-width:1000px){html:not(.st) .mini{display:flex}html:not(.st) .sim{grid-template-columns:minmax(0,1fr)}html:not(.st) .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){html:not(.st) .grid2,html:not(.st) .cover .in{grid-template-columns:minmax(0,1fr)}html:not(.st) .flow{grid-template-columns:minmax(0,1fr);gap:30px}html:not(.st) .node{margin-right:0}html:not(.st) .node:not(:last-child)::after{right:auto;left:40px;top:auto;bottom:-27px;width:3px;height:24px}html:not(.st) .node:not(:last-child)::before{right:auto;left:34.5px;top:auto;bottom:-33px;border:7.5px solid transparent;border-top:9px solid var(--pink);transform:none}html:not(.st) ol.steps{grid-template-columns:minmax(0,1fr)}html:not(.st) .cover svg{max-height:40vh}html:not(.st) .ttl{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}.lead{font-size:17px}}
+
+/* screen presentation: fixed 16:9 stage scaled to the window */
+html.st body{background:light-dark(#0b1440,#03061a)}
+html.st .deck{position:fixed;inset:auto;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));background:var(--bg);overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,#fff 8%,transparent)}
+html.st .slide{overflow:hidden;padding:56px 88px 84px;font-size:18px}
+html.st .slide.cover{padding-top:0;padding-bottom:0}
+html.st .cover .in{padding-block:40px 90px}
+html.st .cover svg{max-height:700px}
+html.st h1{font-size:104px}
+html.st h2{font-size:56px}
+html.st h3{font-size:23px}
+html.st .lead{font-size:22px}
+html.st .big{font-size:60px}
+html.st .src{font-size:14px}
+html.st table{font-size:17px}
+html.st th,html.st td{padding:9px 10px}
+html.st ol.steps li{padding:18px 20px}
+html.st .plan .in{gap:22px}
+html.st .plan ul.clean{font-size:16px}
+html.st ul.clean{gap:4px}
+html.st .in{gap:30px}
+html.st .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.st .nav{position:absolute;bottom:0;padding:16px 88px 22px;background:transparent;backdrop-filter:none;border:0}
+html.st .nav button{width:40px;height:40px}
+html.st .ttl{max-width:none}
+.nav.oncover .ttl{color:#fff;opacity:.8}
+html.st .nav.oncover button{border-color:transparent}
+html.st .sim-s{padding:44px 64px 76px}
+html.st .sim-s .in{gap:16px}
+html.st .sim-s h2{font-size:46px}
+html.st .sim{grid-template-columns:540px minmax(0,1fr);gap:24px}
+html.st .ctl{grid-template-columns:1fr 1fr;gap:6px 22px;padding:16px 20px;font-size:16px}
+html.st .ctl h3{grid-column:1/-1;font-size:17px;margin-top:6px}
+html.st .ctl .row{gap:0}
+html.st .ctl .row label{font-size:14px}
+html.st .res{gap:12px}
+html.st .kpi{padding:12px 16px}
+html.st .kpi b{font-size:34px}
+html.st .verdict{font-size:18px}
+html.st .fig{min-height:0;height:276px}
+html.st .mini3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html.st .mini3 .card{padding:12px 14px!important}
+html.st .mini3 .big{font-size:24px!important}
+html.st .mini3 .card p{font-size:13px}
+html.st .dre td{padding:5px 8px;font-size:15px}
+html.st .sim-s .src{display:none}
+.fs{font-size:17px!important}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}
 </style>
 
@@ -119,7 +166,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
    <span class="pill"><i></i>Ideia de negócio · nome provisório</span>
    <h1>Mídia no banco de trás</h1>
    <p class="lead" style="font-size:21px">Tablets com anúncios em carros de aplicativo. O motorista recebe um aluguel pelo espaço, o anunciante paga pela audiência e a operação fica com a diferença.</p>
-   <p class="mut" style="font-size:14px">Use as setas, o teclado (← →) ou deslize para navegar.</p>
+   <p class="mut" style="font-size:14px">Navegue com ← →, deslize no celular ou aperte F para tela cheia.</p>
   </div>
   <svg viewBox="0 0 520 520" role="img" aria-label="Encosto de banco de carro com um tablet exibindo um anúncio">
    <defs><linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d87"/><stop offset="1" stop-color="#ff6fb0"/></linearGradient></defs>
@@ -198,7 +245,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 </section>
 
 <!-- 5 SIMULADOR -->
-<section class="slide" data-t="Simulador">
+<section class="slide sim-s" data-t="Simulador">
  <div class="in" style="gap:20px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
    <h2 style="max-width:none">Simulador de resultado</h2>
@@ -206,41 +253,41 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
   </div>
   <div class="mini" aria-hidden="true"><span>Resultado/mês<br><b id="m-res"></b></span><span style="text-align:right">Retorno<br><b id="m-pay"></b></span></div>
   <div class="sim">
+   <div class="left" style="display:grid;gap:14px">
    <div class="ctl" id="ctl">
     <h3>Frota e venda</h3>
     <div class="row"><label for="carros">Carros com tablet <output id="o-carros"></output></label><input type="range" id="carros" min="10" max="1000" step="10"></div>
     <div class="row"><label for="cotas">Cotas no ciclo <output id="o-cotas"></output></label><input type="range" id="cotas" min="4" max="12" step="1"></div>
     <div class="row"><label for="ocup">Cotas vendidas <output id="o-ocup"></output></label><input type="range" id="ocup" min="10" max="100" step="5"></div>
-    <div class="row"><label for="preco">Preço da cota por carro/mês <output id="o-preco"></output></label><input type="range" id="preco" min="10" max="150" step="5"></div>
+    <div class="row"><label for="preco">Preço da cota/carro/mês <output id="o-preco"></output></label><input type="range" id="preco" min="10" max="150" step="5"></div>
     <h3>Motorista</h3>
     <div class="seg" id="modo"><button data-m="fixo" aria-pressed="true">Aluguel fixo</button><button data-m="pct">% da receita</button></div>
     <div class="row" id="r-aluguel"><label for="aluguel">Aluguel por mês <output id="o-aluguel"></output></label><input type="range" id="aluguel" min="0" max="300" step="10"></div>
     <div class="row" id="r-pct" hidden><label for="pct">Parte do motorista <output id="o-pct"></output></label><input type="range" id="pct" min="10" max="65" step="5"></div>
     <h3>Custos</h3>
-    <div class="row"><label for="hw">Tablet 4G + suporte, por carro <output id="o-hw"></output></label><input type="range" id="hw" min="500" max="2000" step="50"></div>
-    <div class="row"><label for="chip">Chip de dados + software/mês <output id="o-chip"></output></label><input type="range" id="chip" min="10" max="80" step="5"></div>
+    <div class="row"><label for="hw">Tablet + suporte/carro <output id="o-hw"></output></label><input type="range" id="hw" min="500" max="2000" step="50"></div>
+    <div class="row"><label for="chip">Chip + software/mês <output id="o-chip"></output></label><input type="range" id="chip" min="10" max="80" step="5"></div>
     <div class="row"><label for="com">Comissão de venda <output id="o-com"></output></label><input type="range" id="com" min="0" max="30" step="5"></div>
-    <div class="row"><label for="fixo">Custo fixo da operação/mês <output id="o-fixo"></output></label><input type="range" id="fixo" min="0" max="40000" step="500"></div>
+    <div class="row"><label for="fixo">Custo fixo/mês <output id="o-fixo"></output></label><input type="range" id="fixo" min="0" max="40000" step="500"></div>
     <h3>Audiência</h3>
     <div class="row"><label for="corr">Corridas por carro/dia <output id="o-corr"></output></label><input type="range" id="corr" min="4" max="25" step="1"></div>
+   </div>
+     <div class="cards mini3">
+      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Motorista recebe/mês</span><div class="big" style="font-size:30px" id="k-mot"></div><p style="font-size:14px" id="k-moth"></p></div>
+      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Custo/mil passageiros</span><div class="big" style="font-size:30px" id="k-cpm"></div><p style="font-size:14px" id="k-aud"></p></div>
+      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Ponto de equilíbrio</span><div class="big" style="font-size:30px" id="k-be"></div><p style="font-size:14px">para cobrir o custo fixo</p></div>
+     </div>
    </div>
    <div class="res">
     <div class="kpis">
      <div class="kpi"><span>Receita/mês</span><b id="k-rec"></b></div>
      <div class="kpi hi"><span>Resultado/mês</span><b id="k-res"></b></div>
      <div class="kpi"><span>Investimento inicial</span><b id="k-inv"></b></div>
-     <div class="kpi"><span>Retorno do investimento</span><b id="k-pay"></b></div>
+     <div class="kpi"><span>Retorno</span><b id="k-pay"></b></div>
     </div>
     <p class="verdict" id="verdict"></p>
     <div class="fig" id="fig1" aria-label="Caixa acumulado em 24 meses"></div>
-    <div class="grid2" style="align-items:start;gap:20px">
-     <div class="scroll"><table class="dre" id="dre"></table></div>
-     <div class="cards" style="grid-template-columns:minmax(0,1fr)">
-      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Motorista recebe</span><div class="big" style="font-size:30px" id="k-mot"></div><p style="font-size:14px" id="k-moth"></p></div>
-      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Anunciante paga, por mil passageiros</span><div class="big" style="font-size:30px" id="k-cpm"></div><p style="font-size:14px" id="k-aud"></p></div>
-      <div class="card" style="padding:16px"><span class="mut" style="font-size:13px">Ponto de equilíbrio</span><div class="big" style="font-size:30px" id="k-be"></div><p style="font-size:14px">carros para cobrir o custo fixo</p></div>
-     </div>
-    </div>
+    <div class="scroll"><table class="dre" id="dre"></table></div>
     <p class="src">O caixa considera vendas começando em 40% da meta no mês 1, 70% no mês 2 e meta cheia a partir do mês 3. A reserva de quebra e furto é de 10% do valor do tablet por ano. Média de 1,3 passageiro por corrida e 22 dias rodados por mês. Todos os valores são premissas que você ajusta.</p>
    </div>
   </div>
@@ -265,6 +312,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
     <tr><td data-l="Item">Comissão de venda</td><td data-l="Valor" class="n">15%</td><td data-l="Base">Premissa para vendedor ou agência que traz o anunciante.</td></tr>
    </tbody>
   </table></div>
+  <p class="src">No simulador, as vendas começam em 40% da meta no mês 1, 70% no mês 2 e meta cheia a partir do mês 3. Reserva de quebra e furto de 10% do valor do tablet por ano. Média de 1,3 passageiro por corrida.</p>
  </div>
 </section>
 
@@ -309,7 +357,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 <section class="slide" data-t="Riscos">
  <div class="in">
   <h2>O que pode dar errado, e como evitar</h2>
-  <div class="cards">
+  <div class="cards c3">
    <div class="card"><h3>Vender as cotas</h3><p>É o maior risco. Com metade das cotas vazias, a conta não fecha. Feche anunciantes antes de comprar tablets e comece por um bairro.</p></div>
    <div class="card"><h3>Regras da Uber e da 99</h3><p>Não há regra pública sobre telas no carro. Leia os termos de parceiro e consulte a prefeitura da cidade antes de escalar.</p></div>
    <div class="card"><h3>Propaganda política</h3><p>O TSE proibiu propaganda eleitoral em carros de aplicativo nas eleições de 2026. Deixe isso fora do catálogo.</p></div>
@@ -321,7 +369,7 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 </section>
 
 <!-- 10 PLANO -->
-<section class="slide" data-t="Próximos passos">
+<section class="slide plan" data-t="Próximos passos">
  <div class="in">
   <h2>Começar pequeno e medir antes de crescer</h2>
   <ol class="steps">
@@ -354,12 +402,16 @@ ul.clean{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
   <p class="src">Pesquisa feita em novembro de 2026. Os valores de mercado mudam; confirme preços de tablet e chip com cotação antes de comprar.</p>
  </div>
 </section>
+<nav class="nav"><button id="prev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><span class="ttl" id="ttl"></span><button id="fs" class="fs" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button><button id="next" aria-label="Próximo">›</button></nav>
 </div>
-
-<nav class="nav"><button id="prev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><span class="ttl" id="ttl"></span><button id="next" aria-label="Próximo">›</button></nav>
 
 <script>
 {
+const root=document.documentElement,deck=document.getElementById('deck');
+function fit(){const st=innerWidth>=900&&innerHeight>=500;root.classList.toggle('st',st);root.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900));if(typeof draw==='function')requestAnimationFrame(draw)}
+fit();addEventListener('resize',fit);
+function fsToggle(){try{if(document.fullscreenElement)document.exitFullscreen();else root.requestFullscreen().catch(()=>{})}catch(e){}}
+document.getElementById('fs').onclick=fsToggle;
 const slides=[...document.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
 dots.innerHTML=slides.map((s,i)=>`<a href="#${i+1}" aria-label="${s.dataset.t}"></a>`).join('');
@@ -368,6 +420,7 @@ function go(i){
  cur=Math.max(0,Math.min(slides.length-1,i));
  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+ document.querySelector('.nav').classList.toggle('oncover',slides[cur].classList.contains('cover'));
  document.getElementById('ttl').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset.t}`;
  if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
  if(slides[cur].querySelector('#fig1'))requestAnimationFrame(draw);
@@ -376,7 +429,7 @@ const fromHash=()=>{const n=parseInt(location.hash.slice(1));go(isNaN(n)?0:n-1)}
 addEventListener('hashchange',fromHash);
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}if(e.key==='f'||e.key==='F')fsToggle();if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
 let tx=null,ty=0;
 addEventListener('touchstart',e=>{if(e.target.closest('input,.ctl,.scroll')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null});
@@ -424,10 +477,10 @@ function calc(){
  el('k-pay').textContent=pay===null?'não volta':pay.toLocaleString('pt-BR',{maximumFractionDigits:0})+' meses';
  el('m-pay').textContent=el('k-pay').textContent;
  const motC=m.mot/v.carros;
- el('k-mot').textContent=R(motC)+'/mês';
- el('k-moth').textContent=`por carro, igual a ${(motC/13.9).toLocaleString('pt-BR',{maximumFractionDigits:1})} horas de trabalho (IBGE: R$ 13,90/h)`;
+ el('k-mot').textContent=R(motC);
+ el('k-moth').textContent=`por carro = ${(motC/13.9).toLocaleString('pt-BR',{maximumFractionDigits:1})} h de trabalho`;
  el('k-cpm').textContent=R(v.preco/pass*1000);
- el('k-aud').textContent=`cada carro leva cerca de ${Math.round(pass).toLocaleString('pt-BR')} passageiros/mês; o anúncio aparece ~10 vezes por corrida`;
+ el('k-aud').textContent=`${Math.round(pass).toLocaleString('pt-BR')} passageiros por carro/mês`;
  el('k-be').textContent=be===null?'não fecha':be.toLocaleString('pt-BR')+' carros';
  const lines=[['Receita com anunciantes',m.rec],['Comissão de venda',-m.com],['Pagamento aos motoristas',-m.mot],['Chip de dados e software',-m.dados],['Reserva de quebra e furto',-m.res],['Custo fixo da operação',-m.fixo]];
  el('dre').innerHTML='<tbody>'+lines.map(([a,b])=>`<tr><td>${a}</td><td class="n" style="text-align:right">${R(b)}</td></tr>`).join('')+`<tr class="t"><td>Resultado por mês</td><td class="n" style="text-align:right;color:${m.out>=0?'var(--good)':'var(--bad)'}">${R(m.out)}</td></tr></tbody>`;
