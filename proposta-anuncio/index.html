@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Proposta Anúncio Uber</title>
+<meta name="description" content="Rede de publicidade digital em tablets de carros de aplicativo em Belém: mercado, concorrentes, custos, simuladores e plano de 90 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mesmo padrão do deck "Mídia no banco de trás": palco 16:9, Sora + Inter, navegação inferior.
+   Paleta do projeto: rosa-claro, branco e azul. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1628);--ink:light-dark(#15325A,#eaf0fa);--mut:light-dark(#64748B,#9fb0c8);
+--blue:light-dark(#2F64B4,#5b8ee0);--sky:light-dark(#E4EDF9,#14264a);--rose:light-dark(#F9E3EC,#3a1d2d);
+--pink:light-dark(#C46E99,#ec9fc6);--line:light-dark(#d9e2ef,#26385c);--card:light-dark(#f7f9fd,#111f3a);
+--good:light-dark(#11795a,#47d19c);--bad:light-dark(#c2334d,#ff7f93);--onb:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--ink)}
+h1{font-size:clamp(38px,6vw,80px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,44px);font-weight:700;max-width:30ch}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,transform .35s;transform:translateY(12px);padding:clamp(26px,5vh,56px) max(5vw,16px,env(safe-area-inset-right,0px)) 110px max(5vw,16px,env(safe-area-inset-left,0px))}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.in{max-width:1300px;margin:0 auto;display:grid;gap:22px;align-content:start}
+.kick{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.lead{font-size:18px;color:var(--mut);max-width:70ch}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.gs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.gs.gsw{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin-bottom:6px}
+.card.r{background:var(--rose);border-color:transparent}
+.card.s{background:var(--sky);border-color:transparent}
+.card.acc{border-left:5px solid var(--pink)}
+.big{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.clean{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--sky);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500}
+/* tipo do dado */
+.b{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.b.d{background:var(--blue);color:#fff}
+.b.r{background:var(--pink);color:#fff}
+.b.h{border:1.5px dashed var(--mut);color:var(--mut);padding:1px 9px}
+.b.c{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(var(--kc,4),minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.kpi>span{font-size:12.5px;color:var(--mut);line-height:1.25}
+.kpi b{font-family:Sora,sans-serif;font-size:clamp(19px,1.9vw,27px);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi.hi{background:var(--blue);border-color:var(--blue)}
+.kpi.hi>span,.kpi.hi b{color:#fff}
+.kpi.pk{background:var(--rose);border-color:transparent}
+/* inputs */
+.panel{background:var(--sky);border-radius:16px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.panel h3{font-size:15px}
+.inp{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:8px 12px}
+.f{display:grid;gap:3px;align-content:end}
+.f label{font-size:12.5px;color:var(--mut);font-weight:500;line-height:1.2}
+.f input{font:600 15px Inter,sans-serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;font-variant-numeric:tabular-nums;min-height:36px}
+.f input:focus-visible{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--blue)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:600 13.5px Inter,sans-serif;padding:7px 13px;min-height:36px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover,.btn:hover{border-color:var(--blue)}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.warn{background:var(--rose);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+tr.me td{background:var(--rose)}
+.sm table,table.sm{font-size:13.5px}
+.sm th,.sm td,table.sm th,table.sm td{padding:5px 8px}
+.scroll{overflow-x:auto}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+/* charts */
+.fig{position:relative;height:280px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.hb{display:grid;gap:7px}
+.hb .r{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:16px;border-radius:9px;background:var(--sky);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+.hb .r.me .tr i{background:var(--pink)}
+.hb .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(var(--fc,4),minmax(0,1fr));gap:30px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.node:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:22px;height:3px;background:var(--pink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-31px;top:calc(50% - 6.5px);border:8px solid transparent;border-left:9px solid var(--pink);transform:translateX(6px)}
+.node .ic{width:40px;height:40px;border-radius:11px;background:var(--blue);display:grid;place-items:center;margin-bottom:10px}
+.node .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node p{font-size:14px}
+/* steps */
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-top:5px solid var(--blue);font-size:14px}
+ol.steps li:nth-child(even){border-top-color:var(--pink)}
+ol.steps h3{font-size:15px;margin-bottom:4px}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swot .card{padding:14px 16px}
+.swot ul{margin:4px 0 0;padding-left:18px;display:grid;gap:2px;font-size:14.5px}
+.risk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.risk div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.35}
+.risk b{display:block;font-size:13.5px}
+.imp{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin:3px 0;color:#fff;background:var(--blue)}
+.imp.a{background:var(--pink)}.imp.cr{background:var(--bad)}
+.check label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;padding:3px 0}
+.check input{width:18px;height:18px;accent-color:var(--blue);margin-top:2px;flex:none}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--card);display:grid;gap:6px;align-content:start}
+.plan.f{background:var(--blue);border-color:var(--blue)}
+.plan.f *{color:#fff}
+.plan .big{font-size:34px}
+.plan ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:2px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 140px 46px;gap:10px;align-items:center;font-size:14.5px}
+.score .tr{height:12px;border-radius:9px;background:var(--sky);overflow:hidden}
+.score .tr i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:inherit}
+.refs{columns:3;column-gap:28px;font-size:13px}
+.refs h3{font-size:14px;margin:0 0 4px;break-after:avoid}
+.refs ul{margin:0 0 12px;padding-left:16px;break-inside:avoid-column}
+.refs li{margin-bottom:2px}
+/* cover */
+.cover{background:var(--rose)}
+.cover .in{min-height:100%;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px;padding-block:30px 100px}
+.cover svg{width:100%;height:auto;max-height:64vh}
+.pill{justify-self:start;display:inline-flex;gap:8px;align-items:center;background:var(--bg);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.cover .facts{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px}
+.cover .facts b{display:block;font-family:Sora,sans-serif;font-size:22px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+.nav .ib{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;flex:none;display:grid;place-items:center;padding:0}
+.nav .ib:hover{border-color:var(--pink)}
+.bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.ttl{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.nav .seg button{min-height:34px;padding:5px 11px;font-size:12.5px}
+.menu{position:fixed;inset:0;z-index:9;background:color-mix(in srgb,var(--ink) 40%,transparent);display:grid;place-items:center;padding:16px}
+.menu .box{background:var(--bg);border-radius:20px;padding:22px;max-width:980px;width:100%;max-height:86vh;overflow:auto;display:grid;gap:12px}
+.menu ol{columns:3;column-gap:24px;margin:0;padding-left:22px;font-size:14.5px}
+.menu li{margin-bottom:4px}
+.menu a{color:var(--ink);text-decoration:none}
+.menu a:hover{color:var(--blue);text-decoration:underline}
+.menu li.on a{font-weight:700;color:var(--blue)}
+@media(max-width:1100px){html:not(.st) .g4,html:not(.st) .plans,html:not(.st) .risk{grid-template-columns:repeat(2,minmax(0,1fr))}html:not(.st) ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}html:not(.st) .kpis{--kc:2!important}}
+@media(max-width:860px){html:not(.st) .g2,html:not(.st) .g3,html:not(.st) .gs,html:not(.st) .gs.gsw,html:not(.st) .cover .in,html:not(.st) .swot{grid-template-columns:minmax(0,1fr)}html:not(.st) .flow{grid-template-columns:minmax(0,1fr)!important;gap:28px}html:not(.st) .node:not(:last-child)::after{right:auto;left:36px;top:auto;bottom:-25px;width:3px;height:22px}html:not(.st) .node:not(:last-child)::before{right:auto;left:30.5px;top:auto;bottom:-31px;border:8px solid transparent;border-top:9px solid var(--pink);transform:none}html:not(.st) .refs,html:not(.st) .menu ol{columns:1}html:not(.st) .nav .seg,html:not(.st) .ttl{display:none}html:not(.st) .cover svg{max-height:34vh}}
+@media(max-width:600px){html:not(.st) .g4,html:not(.st) .plans,html:not(.st) .risk,html:not(.st) ol.steps{grid-template-columns:minmax(0,1fr)}html:not(.st) .inp{--c:2!important}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}.lead{font-size:16px}.hb .r{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto;font-size:13px}.score{grid-template-columns:minmax(0,1fr) 80px 40px}}
+/* palco 16:9 */
+html.st body{background:light-dark(#15325A,#030812)}
+html.st .deck{position:fixed;inset:auto;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));background:var(--bg);overflow:hidden}
+html.st .slide{padding:44px 80px 78px;font-size:16px}
+html.st .slide.cover .in{padding-block:30px 80px}
+html.st .cover svg{max-height:680px}
+html.st h1{font-size:92px}
+html.st h2{font-size:42px}
+html.st .lead{font-size:19px}
+html.st .big{font-size:44px}
+html.st .kpi b{font-size:26px}
+html.st .nav{position:absolute;bottom:0;padding:12px 80px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+html.st .ttl{max-width:420px}
+@media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}}
+@media print{body{overflow:visible}.nav,.menu{display:none!important}.deck,html.st .deck{position:static;transform:none;width:auto;height:auto}.slide{position:relative;opacity:1;visibility:visible;transform:none;break-after:page;overflow:visible;padding-bottom:30px}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 CAPA -->
+<section class="slide cover" data-t="Capa">
+ <div class="in">
+  <div style="display:grid;gap:20px">
+   <span class="pill"><i></i>Nome provisório · sem vínculo com a Uber</span>
+   <h1>Proposta Anúncio Uber</h1>
+   <p class="lead" style="color:var(--ink);font-size:20px">Rede de publicidade digital em tablets instalados no encosto de carros de aplicativo. Belém, Pará.</p>
+   <div class="facts">
+    <span><b data-o="veic" data-f="n0"></b>veículos no piloto</span>
+    <span><b data-o="passMes" data-f="n0"></b>passagens por mês</span>
+    <span><b data-o="ticket" data-f="R0"></b>ticket por cota</span>
+   </div>
+   <p class="note">Estudo de viabilidade e pré-validação comercial. Use ← → para navegar, M para o índice e F para tela cheia.</p>
+  </div>
+  <svg viewBox="0 0 520 520" role="img" aria-label="Encosto de banco de carro com um tablet exibindo um anúncio e um QR code">
+   <defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F64B4"/><stop offset="1" stop-color="#C46E99"/></linearGradient></defs>
+   <circle cx="260" cy="270" r="232" fill="#fff" opacity=".55"/>
+   <rect x="196" y="18" width="128" height="96" rx="36" fill="#15325A"/>
+   <rect x="232" y="108" width="12" height="44" fill="#15325A"/><rect x="276" y="108" width="12" height="44" fill="#15325A"/>
+   <path d="M120 150 Q260 128 400 150 L420 500 L100 500 Z" fill="#15325A"/>
+   <path d="M120 150 Q260 128 400 150 L404 210 Q260 192 116 210 Z" fill="#20457a"/>
+   <rect x="150" y="196" width="220" height="12" rx="6" fill="#2a5591"/>
+   <rect x="158" y="214" width="204" height="268" rx="18" fill="#0a1830"/>
+   <rect x="170" y="226" width="180" height="244" rx="10" fill="url(#scr)"/>
+   <text x="186" y="262" style="font:700 19px Sora,sans-serif;fill:#fff;stroke:none">Clínica Sorriso</text>
+   <text x="186" y="285" style="font:500 13px Inter,sans-serif;fill:#fff;stroke:none;opacity:.92">avaliação gratuita</text>
+   <text x="186" y="344" style="font:800 44px Sora,sans-serif;fill:#fff;stroke:none">-20%</text>
+   <rect x="186" y="368" width="70" height="70" rx="6" fill="#fff"/>
+   <g fill="#15325A"><rect x="192" y="374" width="18" height="18"/><rect x="232" y="374" width="18" height="18"/><rect x="192" y="414" width="18" height="18"/><rect x="216" y="398" width="8" height="8"/><rect x="236" y="418" width="10" height="10"/><rect x="216" y="378" width="6" height="6"/></g>
+   <text x="268" y="396" style="font:600 12px Inter,sans-serif;fill:#fff;stroke:none">Aponte a</text>
+   <text x="268" y="412" style="font:600 12px Inter,sans-serif;fill:#fff;stroke:none">câmera</text>
+   <rect x="186" y="452" width="148" height="5" rx="3" fill="#fff" opacity=".35"/><rect x="186" y="452" width="92" height="5" rx="3" fill="#fff"/>
+  </svg>
+ </div>
+</section>
+
+<!-- 2 RESUMO -->
+<section class="slide" data-t="Resumo executivo">
+ <div class="in">
+  <span class="kick">Resumo executivo</span>
+  <h2>Transformar carros de aplicativo em pontos de mídia digital</h2>
+  <p class="lead">Cada carro recebe um tablet atrás do banco dianteiro. Empresas de Belém pagam uma mensalidade para aparecer na rede, o motorista recebe pelo espaço e a empresa fica com a diferença.</p>
+  <div class="g3">
+   <div class="card s"><h3>Motoristas</h3><p>Renda extra todo mês, sem precisar fazer mais corridas.</p></div>
+   <div class="card r"><h3>Anunciantes</h3><p>Novo canal de divulgação, com QR code para medir quem se interessou.</p></div>
+   <div class="card s"><h3>Empresa de mídia</h3><p>Receita recorrente com a venda das cotas de anúncio.</p></div>
+  </div>
+  <div class="kpis" style="--kc:4">
+   <div class="kpi"><span>Veículos</span><b data-o="veic" data-f="n0"></b></div>
+   <div class="kpi"><span>Corridas por dia na rede</span><b data-o="corrDia" data-f="n0"></b></div>
+   <div class="kpi"><span>Passagens de passageiros/mês</span><b data-o="passMes" data-f="n0"></b></div>
+   <div class="kpi"><span>Exposições por cota/mês</span><b data-o="expo" data-f="n0"></b></div>
+   <div class="kpi"><span>Investimento inicial</span><b data-o="capex" data-f="R2"></b></div>
+   <div class="kpi"><span>Custo operacional mensal</span><b data-o="opex" data-f="R2"></b></div>
+   <div class="kpi"><span>Receita mensal (<span data-o="cotas" data-f="n0"></span> cotas)</span><b data-o="rec" data-f="R2"></b></div>
+   <div class="kpi hi"><span>Resultado mensal parcial</span><b data-o="res" data-f="R2"></b></div>
+  </div>
+  <div class="legend"><span>Como ler os números:</span><span class="b d">Dado pesquisado</span><span class="b r">Preço de referência</span><span class="b h">Hipótese</span><span class="b c">Calculado</span><span>· Cenário ativo: <b data-o="cenNome"></b>. Tudo é projeção, não resultado de operação.</span></div>
+ </div>
+</section>
+
+<!-- 3 PROBLEMA -->
+<section class="slide" data-t="Problema de mercado">
+ <div class="in">
+  <span class="kick">Problema</span>
+  <h2>Empresas locais pagam caro para disputar alguns segundos de atenção</h2>
+  <p class="lead">Para conquistar clientes, os negócios de Belém espalham verba por muitos canais. Cada um tem limites.</p>
+  <div class="chips"><span class="chip">Instagram e Facebook Ads</span><span class="chip">Google Ads</span><span class="chip">Influenciadores</span><span class="chip">Outdoors</span><span class="chip">Painéis de LED</span><span class="chip">TVs em elevadores</span><span class="chip">Totens</span><span class="chip">Academias, clínicas e restaurantes</span><span class="chip">Rádio e TV</span><span class="chip">Panfletagem</span></div>
+  <div class="g3">
+   <div class="card"><h3>No digital</h3><p>O anúncio compete com mensagens, entretenimento e outros anúncios. A disputa pela atenção é intensa.</p></div>
+   <div class="card"><h3>Na mídia exterior</h3><p>Outdoor e painel ficam no caminho, mas o contato costuma durar poucos segundos e é difícil medir.</p></div>
+   <div class="card r"><h3>Dentro do carro</h3><p>O passageiro fica vários minutos num espaço pequeno, de frente para a tela. Isso <b>não garante</b> atenção, mas cria uma oportunidade de exposição que vale testar.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 OPORTUNIDADE -->
+<section class="slide" data-t="Oportunidade">
+ <div class="in">
+  <span class="kick">Oportunidade</span>
+  <h2>O encosto do banco é um espaço que hoje não rende nada</h2>
+  <div class="g2">
+   <div class="card s"><h3>Para o motorista</h3><p>Ele já usa o carro todo dia para gerar renda, mas não monetiza o espaço interno. A proposta dá uma renda complementar com quase nenhum esforço.</p></div>
+   <div class="card r"><h3>Para o anunciante</h3><p>Alcançar quem circula por várias regiões de Belém, com QR codes, cupons, páginas de captura e WhatsApp. A venda é de exposição <b>e</b> de oportunidades medidas.</p></div>
+  </div>
+  <div class="g4">
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">1,7 mi</div><p>pessoas têm aplicativo como trabalho principal no Brasil, 25% a mais que em 2022</p><p class="src">IBGE, PNAD Contínua 2024</p></div>
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">824 mil</div><p>condutores de automóvel trabalham por aplicativo</p><p class="src">IBGE, PNAD Contínua 2024</p></div>
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">R$ 13,90</div><p>é a renda média por hora do motorista, com jornada perto de 46 h por semana</p><p class="src">IBGE / Agência Brasil</p></div>
+   <div class="card r"><span class="b c">Calculado</span><div class="big" style="margin-top:8px" data-o="horasMot" data-f="h1"></div><p>de trabalho é o que o pagamento de <b data-o="mot" data-f="R0"></b> por mês representa para o motorista</p><p class="src">Pagamento ÷ R$ 13,90/h</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 MODELO -->
+<section class="slide" data-t="Modelo de negócio">
+ <div class="in">
+  <span class="kick">Modelo de negócio · B2B2C</span>
+  <h2>A empresa é dona dos tablets e vende os espaços</h2>
+  <div class="flow" style="--fc:4">
+   <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5h3"/></svg></div><h3>Anunciante contrata</h3><p>Paga a mensalidade e envia o vídeo, ou contrata a produção.</p></div>
+   <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Campanha cadastrada</h3><p>A plataforma organiza a grade e manda para os tablets.</p></div>
+   <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 17h4"/></svg></div><h3>Tablet reproduz</h3><p>Vídeo gravado no aparelho, sem som, com QR code.</p></div>
+   <div class="node"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Relatório</h3><p>Reproduções, leituras de QR e leads vão para o anunciante.</p></div>
+  </div>
+  <div class="scroll"><table class="stack sm">
+   <thead><tr><th>Fonte de receita</th><th>Como funciona</th><th>Fase</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Receita"><b>Mensalidade publicitária</b></td><td data-l="Como">Receita principal pela divulgação na frota</td><td data-l="Fase">Início</td></tr>
+    <tr><td data-l="Receita"><b>Frequência ampliada</b></td><td data-l="Como">Anunciante paga mais para aparecer mais vezes (ocupa 2 cotas)</td><td data-l="Fase">Início</td></tr>
+    <tr><td data-l="Receita"><b>Exclusividade por segmento</b></td><td data-l="Como">Só uma empresa de cada categoria na rede</td><td data-l="Fase">Início</td></tr>
+    <tr><td data-l="Receita"><b>Produção audiovisual</b></td><td data-l="Como">Criação dos vídeos, cobrada à parte</td><td data-l="Fase">Início</td></tr>
+    <tr><td data-l="Receita"><b>Sazonais e segmentação regional</b></td><td data-l="Como">Eventos, lançamentos e campanhas por grupo de carros</td><td data-l="Fase">Depois do piloto</td></tr>
+    <tr><td data-l="Receita"><b>Patrocínio de frota e performance</b></td><td data-l="Como">Patrocínio de um grupo de carros; preço ligado a resultado rastreável</td><td data-l="Fase">Futuro</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">Recomendação: começar só com a mensalidade, para não criar complexidade antes de validar a venda.</p>
+ </div>
+</section>
+
+<!-- 6 MERCADO -->
+<section class="slide" data-t="Tamanho do mercado">
+ <div class="in">
+  <span class="kick">Tamanho do mercado</span>
+  <h2>Mídia digital e DOOH são mercados de bilhões, mas o nosso começa em Belém</h2>
+  <div class="g3">
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">R$ 42,7 bi</div><p>investidos em publicidade digital no Brasil em 2025</p><p class="src">IAB Brasil, Digital AdSpend 2026</p></div>
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">R$ 4,4 bi</div><p>estimativa de DOOH em mobiliário urbano no estudo setorial de 2025</p><p class="src">IAB Brasil / Meio &amp; Mensagem</p></div>
+   <div class="card"><span class="b d">Dado pesquisado</span><div class="big" style="margin-top:8px">R$ 3,1 bi</div><p>em mídia exterior (OOH) em 2024, 11,8% da compra de mídia</p><p class="src">Cenp-Meios 2024</p></div>
+  </div>
+  <p class="note">Esses números mostram o tamanho dos mercados próximos. Eles não se somam e não são o mercado que a empresa consegue alcançar.</p>
+  <div class="g2">
+   <div class="card r"><h3>Dimensionar de baixo para cima</h3><ul class="clean"><li>Motoristas disponíveis e carros de fato conectados</li><li>Viagens por dia e perfil dos passageiros</li><li>Empresas com verba de R$ 500 a R$ 2.000 por mês para um canal novo</li><li>Cotas por praça, ticket médio e capacidade comercial</li></ul></div>
+   <div class="card"><h3>Mercado acessível no piloto</h3><p>Com <b data-o="pracas" data-f="n1"></b> praça(s) de <b data-o="cotasPraca" data-f="n0"></b> cotas e ticket de <b data-o="ticket" data-f="R0"></b>, a capacidade de receita é de <b data-o="recCap" data-f="R0"></b> por mês, ou <b data-o="recCapAno" data-f="R0"></b> por ano. <span class="b c">Calculado</span></p><p class="note" style="margin-top:8px">O objetivo inicial não é dominar a publicidade de Belém, e sim validar uma rede de 15 carros e crescer aos poucos.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 CONCORRENTES DIRETOS -->
+<section class="slide" data-t="Concorrentes diretos">
+ <div class="in">
+  <span class="kick">Concorrentes diretos</span>
+  <h2>O modelo já existe no Brasil e lá fora</h2>
+  <div class="scroll"><table class="stack sm">
+   <thead><tr><th>Empresa</th><th>Onde</th><th>Modelo</th><th>Nossa oportunidade</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Empresa"><b>In Rides</b></td><td data-l="Onde">Brasil</td><td data-l="Modelo">Tablets em carros de app, gestão remota, pacotes por volume de exibições e direcionamento geográfico</td><td data-l="Oportunidade">Atendimento consultivo e indicadores de leads em Belém</td></tr>
+    <tr><td data-l="Empresa"><b>Carmídia Digital</b></td><td data-l="Onde">Brasil</td><td data-l="Modelo">Preço por quantidade de carros contratados</td><td data-l="Oportunidade">Contrato recorrente com relatório de entrega</td></tr>
+    <tr><td data-l="Empresa"><b>Seta Carmídia</b></td><td data-l="Onde">Brasil</td><td data-l="Modelo">40 anúncios de 15 s, ciclo de 10 minutos</td><td data-l="Oportunidade">Grade menor (20 cotas, 5 min), mais frequência por marca</td></tr>
+    <tr><td data-l="Empresa"><b>GoMídia Car</b></td><td data-l="Onde">Brasil</td><td data-l="Modelo">Tablets de cerca de 10", publicidade local e exclusividade</td><td data-l="Oportunidade">Planos por frequência e exclusividade de segmento</td></tr>
+    <tr><td data-l="Empresa"><b>Doohmob</b></td><td data-l="Onde">Curitiba</td><td data-l="Modelo">Telas touch em encostos de carros de app, lançadas em 2026</td><td data-l="Oportunidade">Rede regional com foco no comércio local</td></tr>
+    <tr><td data-l="Empresa"><b>Zanzar</b></td><td data-l="Onde">Belo Horizonte</td><td data-l="Modelo">Tablet atrás do banco; recebeu R$ 5 mi da Kovi; paga o motorista em benefícios</td><td data-l="Oportunidade">Pagamento em dinheiro, simples de explicar</td></tr>
+    <tr><td data-l="Empresa"><b>Video Car</b></td><td data-l="Onde">Brasil</td><td data-l="Modelo">Mídia em veículos com modelo de expansão</td><td data-l="Oportunidade">Referência para licenciamento ou franquia no futuro</td></tr>
+    <tr><td data-l="Empresa"><b>TAP</b></td><td data-l="Onde">EUA</td><td data-l="Modelo">Telas e QR codes ligando passageiro ao anunciante</td><td data-l="Oportunidade">Referência de atribuição por QR</td></tr>
+    <tr><td data-l="Empresa"><b>Blue Line Media</b></td><td data-l="Onde">EUA</td><td data-l="Modelo">Displays internos de rideshare por campanha de 4 semanas</td><td data-l="Oportunidade">Referência de mercado maduro, não comparável em preço</td></tr>
+   </tbody>
+  </table></div>
+  <div class="card acc"><h3>Ainda não sabemos quem opera em Belém</h3><p>Não confirmamos presença, tamanho ou participação de concorrentes diretos na cidade. Não dá para dizer que seremos os primeiros sem uma pesquisa local.</p></div>
+ </div>
+</section>
+
+<!-- 8 PREÇOS -->
+<section class="slide" data-t="Preços praticados">
+ <div class="in">
+  <span class="kick">Preços praticados <span class="b r">Preço de referência · nov/2026</span></span>
+  <h2>Quanto o mercado cobra hoje</h2>
+  <div class="g3">
+   <div class="card"><h3>In Rides</h3><table class="sm"><thead><tr><th>Plano</th><th class="n">Exibições</th><th class="n">Preço</th><th class="n">Por mil</th></tr></thead><tbody>
+    <tr><td>Inicial</td><td class="n">3.000</td><td class="n">R$ 149,90</td><td class="n">R$ 49,97</td></tr>
+    <tr><td>Intermediário</td><td class="n">7.500</td><td class="n">R$ 349,90</td><td class="n">R$ 46,65</td></tr>
+    <tr><td>Ouro</td><td class="n">18.000</td><td class="n">R$ 779,90</td><td class="n">R$ 43,33</td></tr></tbody></table></div>
+   <div class="card"><h3>Carmídia Digital</h3><table class="sm"><thead><tr><th>Carros</th><th class="n">Por carro/mês</th></tr></thead><tbody>
+    <tr><td>1 a 5</td><td class="n">R$ 150</td></tr><tr><td>6 a 10</td><td class="n">R$ 140</td></tr><tr><td>11 a 20</td><td class="n">R$ 130</td></tr><tr><td>21 a 50</td><td class="n">R$ 120</td></tr><tr><td>51 a 75</td><td class="n">R$ 110</td></tr><tr><td>76 a 100</td><td class="n">R$ 100</td></tr></tbody></table></div>
+   <div class="card"><h3>Mídia indoor e EUA</h3><table class="sm"><tbody>
+    <tr><td>Helloo (elevadores)</td><td class="n">a partir de R$ 79,90/tela</td></tr>
+    <tr><td>Place Mídia</td><td class="n">R$ 97/tela</td></tr>
+    <tr><td>Blipei TV (6 telas)</td><td class="n">R$ 399/mês</td></tr>
+    <tr><td>Condomínio em Belém¹</td><td class="n">R$ 1.000/mês</td></tr>
+    <tr><td>TAP (1 a 10 carros)</td><td class="n">US$ 119 a 899</td></tr>
+    <tr><td>Blue Line (4 semanas)</td><td class="n">US$ 800 a 1.500/tela</td></tr></tbody></table></div>
+  </div>
+  <div class="card r"><h3>Comparação com a frota de <span data-o="veic" data-f="n0"></span> carros <span class="b c">Calculado</span></h3><p>Pela tabela da Carmídia, um anunciante pagaria <b data-o="carmidia" data-f="R0"></b> por mês. Nosso ticket de <b data-o="ticket" data-f="R0"></b> fica <b data-o="carmidiaDif" data-f="p1"></b> abaixo. Antes de usar isso na venda, confirme se a tabela está vigente e se frequência, alcance e região são equivalentes.</p></div>
+  <p class="note">¹ Valor relatado pelo idealizador, sem mídia kit para conferir número de telas, frequência e audiência. Preços anunciados, não necessariamente negociados.</p>
+ </div>
+</section>
+
+<!-- 9 INDIRETOS -->
+<section class="slide" data-t="Concorrentes indiretos">
+ <div class="in">
+  <span class="kick">Concorrentes indiretos</span>
+  <h2>Quem disputa a mesma verba do anunciante</h2>
+  <div class="gs">
+   <div class="scroll"><table class="stack sm">
+    <thead><tr><th>Canal</th><th>Vantagem</th><th>Limite frente à nossa rede</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Canal"><b>Meta Ads</b></td><td data-l="Vantagem">Segmentação e otimização</td><td data-l="Limite">Disputa intensa pela atenção</td></tr>
+     <tr><td data-l="Canal"><b>Google Ads</b></td><td data-l="Vantagem">Captura quem já procura</td><td data-l="Limite">Depende de busca e leilão</td></tr>
+     <tr><td data-l="Canal"><b>YouTube Ads</b></td><td data-l="Vantagem">Grande alcance em vídeo</td><td data-l="Limite">Anúncio pode ser pulado</td></tr>
+     <tr><td data-l="Canal"><b>Influenciadores</b></td><td data-l="Vantagem">Autoridade e proximidade</td><td data-l="Limite">Depende da audiência do criador</td></tr>
+     <tr><td data-l="Canal"><b>Outdoor e LED</b></td><td data-l="Vantagem">Visibilidade urbana</td><td data-l="Limite">Local fixo e medição limitada</td></tr>
+     <tr><td data-l="Canal"><b>Elevadores e totens</b></td><td data-l="Vantagem">Frequência e público segmentado</td><td data-l="Limite">Pouca renovação de audiência</td></tr>
+     <tr><td data-l="Canal"><b>Rádio, TV, panfleto</b></td><td data-l="Vantagem">Alcance regional ou contato físico</td><td data-l="Limite">Atribuição difícil</td></tr>
+    </tbody>
+   </table></div>
+   <div style="display:grid;gap:14px">
+    <div class="card acc"><h3>Uber Advertising</h3><p>A Uber vende anúncios dentro do próprio app durante a viagem. Isso confirma que a jornada tem valor publicitário, e também é um risco estratégico: ela tem acesso direto ao passageiro.</p><p class="src">Uber Advertising atingiu US$ 1,5 bi de receita anual (Meio &amp; Mensagem, 2025)</p></div>
+    <div class="card s"><h3>Como posicionar</h3><p>Não vender como substituto do tráfego pago, e sim como canal <b>complementar</b>: presença física regional mais oportunidades rastreáveis por QR code.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 DIFERENCIAIS -->
+<section class="slide" data-t="Diferenciais competitivos">
+ <div class="in">
+  <span class="kick">Diferenciais</span>
+  <h2>O tablet qualquer um compra. A rede e os dados não.</h2>
+  <div class="gs">
+   <div class="scroll"><table class="stack sm">
+    <thead><tr><th>Característica</th><th>Tráfego pago</th><th>Elevadores</th><th>Outdoor</th><th>Nossa rede</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Item">Presença física</td><td data-l="Tráfego">Não</td><td data-l="Elevador">Sim</td><td data-l="Outdoor">Sim</td><td data-l="Nossa"><b>Sim</b></td></tr>
+     <tr><td data-l="Item">Mobilidade geográfica</td><td data-l="Tráfego">—</td><td data-l="Elevador">Não</td><td data-l="Outdoor">Não</td><td data-l="Nossa"><b>Sim</b></td></tr>
+     <tr><td data-l="Item">Tempo potencial de contato</td><td data-l="Tráfego">Variável</td><td data-l="Elevador">Curto</td><td data-l="Outdoor">Curto</td><td data-l="Nossa"><b>Vários minutos</b></td></tr>
+     <tr><td data-l="Item">Vídeo</td><td data-l="Tráfego">Sim</td><td data-l="Elevador">Sim</td><td data-l="Outdoor">Alguns</td><td data-l="Nossa"><b>Sim</b></td></tr>
+     <tr><td data-l="Item">Registro de reproduções</td><td data-l="Tráfego">Sim</td><td data-l="Elevador">Depende</td><td data-l="Outdoor">Limitado</td><td data-l="Nossa"><b>Sim</b></td></tr>
+     <tr><td data-l="Item">Leads rastreáveis</td><td data-l="Tráfego">Sim</td><td data-l="Elevador">Possível</td><td data-l="Outdoor">Possível</td><td data-l="Nossa"><b>Sim, por QR</b></td></tr>
+     <tr><td data-l="Item">Renovação do público</td><td data-l="Tráfego">Alta</td><td data-l="Elevador">Limitada</td><td data-l="Outdoor">Alta</td><td data-l="Nossa"><b>Potencialmente alta</b></td></tr>
+    </tbody>
+   </table></div>
+   <div class="card r"><h3>Diferenciais a construir</h3><ul class="clean" style="font-size:14.5px"><li>Rede de motoristas parceiros com comodato</li><li>Plataforma de gestão centralizada</li><li>Relatórios transparentes de entrega</li><li>QR code exclusivo por anunciante</li><li>Medição de leads e conversões</li><li>Segmentação por grupo de veículos</li><li>Exclusividade por categoria</li><li>Atendimento comercial consultivo</li><li>Conhecimento do mercado regional</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 ESTRUTURA -->
+<section class="slide" data-t="Estrutura dos veículos">
+ <div class="in">
+  <span class="kick">Estrutura física</span>
+  <h2>Um kit simples por carro, pensado para quase não exigir o motorista</h2>
+  <div class="g2">
+   <div class="card"><h3>Tablet recomendado</h3><table class="sm"><tbody>
+    <tr><td>Sistema</td><td>Android 12 ou superior, com suporte de segurança</td></tr>
+    <tr><td>Tela</td><td>8 a 10 polegadas, HD ou superior</td></tr>
+    <tr><td>Memória</td><td>3 GB de RAM; 32 ou 64 GB</td></tr>
+    <tr><td>Conexão</td><td>4G com entrada de chip, Wi-Fi e GPS</td></tr>
+    <tr><td>Carga</td><td>USB-C, de preferência</td></tr>
+    <tr><td>Gestão</td><td>Compatível com MDM, modo quiosque</td></tr>
+    <tr><td>Conteúdo</td><td>Reprodução offline obrigatória</td></tr></tbody></table>
+    <p class="note" style="margin-top:8px">Importa mais estabilidade, bateria e gestão remota do que desempenho.</p></div>
+   <div class="card"><h3>Acessórios por carro <span class="b h">Hipótese</span></h3><table class="sm"><tbody>
+    <tr><td>Suporte reforçado no encosto</td><td class="n" data-o="suporte" data-f="R0"></td></tr>
+    <tr><td>Cabo USB de 2 m, preto, reforçado</td><td class="n" data-o="cabo" data-f="R0"></td></tr>
+    <tr><td>Adaptador veicular 12 V com 2 portas</td><td class="n" data-o="carreg" data-f="R0"></td></tr>
+    <tr><td>Película, organizadores e chip</td><td class="n" data-o="outros" data-f="R0"></td></tr>
+    <tr><td>Instalação e configuração</td><td class="n" data-o="instal" data-f="R0"></td></tr>
+    <tr class="t"><td>Acessórios e instalação</td><td class="n" data-o="acessCar" data-f="R0"></td></tr></tbody></table>
+    <ul class="clean note" style="margin-top:8px"><li>Suporte comum não é antifurto: confirmar trava e parafusos.</li><li>Cabo sem interferir em trilhos, cintos e airbags.</li><li>Energia cortada com o carro desligado, para não descarregar a bateria.</li></ul></div>
+  </div>
+  <div class="card s"><h3>Experiência do passageiro</h3><p>Anúncios sem som e com legenda, ofertas exclusivas, QR code fácil de ler, conteúdo útil entre anúncios e a opção de pedir para desligar a tela.</p></div>
+ </div>
+</section>
+
+<!-- 12 TABLETS -->
+<section class="slide" data-t="Tablets novos e seminovos">
+ <div class="in">
+  <span class="kick">Equipamento</span>
+  <h2>Qual tablet comprar, e quanto isso muda o investimento</h2>
+  <div class="scroll" id="tabTable"></div>
+  <div class="g2">
+   <div class="card r"><h3>Preferência</h3><p>Galaxy Tab A7 Lite 4G seminovo para reduzir o investimento, ou Galaxy Tab A9 4G novo se houver desconto por volume. O Multi M8 é mais barato, mas precisa passar em testes de bateria, estabilidade e MDM.</p></div>
+   <div class="card"><h3>Ao comprar seminovo, conferir</h3><p>Procedência e IMEI, bloqueio de conta, saúde da bateria, funcionamento do chip e estado da entrada de carga. Onde buscar: OLX Belém, Magazine Luiza, Mercado Livre, distribuidores e lojas locais.</p></div>
+  </div>
+  <p class="note">Preços de referência levantados em momentos diferentes. O seminovo a R$ 500 é meta de negociação, não oferta confirmada de lote. Investimento calculado com os acessórios e reservas do cenário ativo.</p>
+ </div>
+</section>
+
+<!-- 13 INTERNET -->
+<section class="slide" data-t="Internet e reprodução offline">
+ <div class="in">
+  <span class="kick">Conectividade</span>
+  <h2>O vídeo é baixado uma vez e roda sem internet</h2>
+  <div class="flow" style="--fc:5">
+   <div class="node"><h3>1. Recebe o MP4</h3><p>O anunciante envia o arquivo.</p></div>
+   <div class="node"><h3>2. Cadastra</h3><p>A campanha entra na plataforma.</p></div>
+   <div class="node"><h3>3. Baixa uma vez</h3><p>Cada tablet guarda o vídeo.</p></div>
+   <div class="node"><h3>4. Reproduz offline</h3><p>Milhares de vezes, sem dados.</p></div>
+   <div class="node"><h3>5. Sincroniza</h3><p>Registros sobem quando houver sinal.</p></div>
+  </div>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Simulador de consumo</h3><div class="inp" style="--c:4" data-keys="cotasPraca,mbVideo,atualiz,monit,net,veic"></div></div>
+    <div class="kpis" style="--kc:4">
+     <div class="kpi"><span>Consumo por tablet</span><b><span data-o="mbTab" data-f="n0"></span> MB</b></div>
+     <div class="kpi"><span>Consumo da frota</span><b><span data-o="gbFrota" data-f="n2"></span> GB</b></div>
+     <div class="kpi"><span>Custo de internet/mês</span><b data-o="netTot" data-f="R0"></b></div>
+     <div class="kpi hi"><span>Uso da franquia de 1 GB</span><b data-o="pctFranq" data-f="p1"></b></div>
+    </div>
+    <p class="note">Consumo = anúncios × tamanho do vídeo × atualizações + monitoramento. Atualizações do Android e do app ficam de fora: medir no piloto.</p>
+   </div>
+   <div class="card"><h3>Chips M2M/IoT <span class="b r">Preço de referência</span></h3><table class="sm"><thead><tr><th>Fornecedor</th><th>Franquia</th><th class="n">Preço</th></tr></thead><tbody>
+    <tr><td>TIM M2M</td><td>100 MB</td><td class="n">R$ 10,99</td></tr>
+    <tr><td>IoT Conect</td><td>100 MB</td><td class="n">R$ 23,00</td></tr>
+    <tr><td>Arqia</td><td>1 GB</td><td class="n">R$ 29,90</td></tr>
+    <tr><td>Arqia</td><td>2 GB</td><td class="n">R$ 34,70</td></tr>
+    <tr><td>TIM M2M</td><td>2,5 GB</td><td class="n">R$ 44,99</td></tr>
+    <tr><td>Datatem</td><td>Personalizado</td><td class="n">sob consulta</td></tr></tbody></table>
+    <p class="note" style="margin-top:6px">Meta: começar em R$ 30 por chip e cair para R$ 15. Bloquear roteamento, apps e redes sociais pelo MDM; negociar APN privada.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 SISTEMAS -->
+<section class="slide" data-t="Sistemas existentes">
+ <div class="in">
+  <span class="kick">Tecnologia para o piloto</span>
+  <h2>Não é preciso criar software para começar</h2>
+  <div class="g3">
+   <div class="card s"><h3>AbleSign · distribuição</h3><p>Upload de vídeos, playlists, agendamento, grupos de telas, reprodução offline, relatório de reproduções, app Android e API. Plano gratuito no levantamento anterior.</p></div>
+   <div class="card s"><h3>ManageEngine MDM · controle</h3><p>Modo quiosque, bloqueio de apps e configurações, inventário, comandos remotos, localização e bloqueio. Edição gratuita até 25 aparelhos.</p></div>
+   <div class="card r"><h3>Pilha do MVP</h3><ul class="clean"><li>AbleSign para os anúncios</li><li>ManageEngine para os tablets</li><li>Chips IoT</li><li>QR codes por campanha</li><li>Planilha ou CRM para vendas</li></ul></div>
+  </div>
+  <div class="card"><h3>Comparativo de plataformas de digital signage <span class="b r">Preço de referência</span></h3><div class="scroll" id="sysTable"></div><p class="note">Preços em moeda original, sem câmbio, sujeitos a limites de plano. Confirmar uso comercial, armazenamento, API e compatibilidade com o tablet escolhido antes de contratar.</p></div>
+ </div>
+</section>
+
+<!-- 15 CAPEX -->
+<section class="slide" data-t="Investimento inicial">
+ <div class="in">
+  <span class="kick">Investimento inicial · CAPEX</span>
+  <h2>Quanto custa montar a frota</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Premissas de investimento (editáveis)</h3><div class="inp" style="--c:3" data-keys="veic,tablet,suporte,cabo,carreg,outros,instal,resN,kitRes,implant,conting"></div><div class="seg fleet"></div></div>
+    <div class="card"><h3>Comparação dos cenários com <span data-o="veic" data-f="n0"></span> carros <span class="b c">Calculado</span></h3><div id="scenCapex"></div></div>
+   </div>
+   <div style="display:grid;gap:12px">
+    <div class="scroll" id="capexTable"></div>
+    <div class="kpis" style="--kc:2"><div class="kpi hi"><span>Investimento total</span><b data-o="capex" data-f="R2"></b></div><div class="kpi"><span>Por veículo</span><b data-o="capexCar" data-f="R2"></b></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 OPEX -->
+<section class="slide" data-t="Custos mensais">
+ <div class="in">
+  <span class="kick">Custos mensais · OPEX</span>
+  <h2>O motorista é o maior custo da operação</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Custos por carro e fixos (editáveis)</h3><div class="inp" style="--c:4" data-keys="mot,net,manut,perdas,adm,sist,mkt,logi,imp,com,inad,bloco50"></div></div>
+    <div class="card"><h3>Composição do custo mensal</h3><div class="hb" id="opexBars"></div></div>
+   </div>
+   <div style="display:grid;gap:12px">
+    <div class="scroll" id="opexTable"></div>
+    <div class="kpis" style="--kc:3"><div class="kpi hi"><span>Custo antes de encargos</span><b data-o="opex" data-f="R0"></b></div><div class="kpi"><span>Por veículo</span><b data-o="opexCar" data-f="R2"></b></div><div class="kpi pk"><span>Encargos sobre receita</span><b data-o="encP" data-f="p1"></b></div></div>
+    <p class="note">O cenário enxuto supõe que o fundador cuida da gestão e da venda, sem pró-labore. O prudente inclui administração, sistemas, marketing, comissões e inadimplência. Tributação a validar com contador.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 17 MOTORISTAS -->
+<section class="slide" data-t="Remuneração dos motoristas">
+ <div class="in">
+  <span class="kick">Motoristas</span>
+  <h2>Até R$ 150 por mês, ligado ao tablet funcionando</h2>
+  <div class="g3">
+   <div class="card s"><h3>Modelo proposto <span class="b h">Hipótese</span></h3><table class="sm"><tbody><tr><td>Remuneração-base</td><td class="n">R$ 100</td></tr><tr><td>Bônus por metas</td><td class="n">R$ 50</td></tr><tr class="t"><td>Máximo</td><td class="n">R$ 150</td></tr></tbody></table></div>
+   <div class="card"><h3>Metas</h3><ul class="clean" style="font-size:14.5px"><li>22 dias de atividade no mês</li><li>160 horas de funcionamento</li><li>Equipamento conservado e comodato cumprido</li><li>Falhas comunicadas</li><li>Comprovação sem dados de passageiros</li></ul></div>
+   <div class="card r"><h3>Referência real <span class="b d">Dado pesquisado</span></h3><p>No programa de tablets de Nova York, o motorista recebeu em média <b>US$ 33 por mês</b>, cerca de 63% da receita bruta do aparelho. A regra exige no mínimo 25%.</p><p class="src">NYC TLC, Interior Advertising Provider Report</p></div>
+  </div>
+  <div class="card"><h3>Custo mensal por tamanho de frota <span class="b c">Calculado</span></h3><div class="scroll" id="motTable"></div></div>
+  <p class="note">R$ 150 é uma proposta a validar com motoristas de Belém. A reprodução do tablet sozinha não prova que houve corrida com passageiro.</p>
+ </div>
+</section>
+
+<!-- 18 LABORATÓRIO -->
+<section class="slide" data-t="Simulador financeiro">
+ <div class="in" style="gap:14px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><div><span class="kick">Laboratório financeiro</span><h2 style="max-width:none">Simulador de investimento e rentabilidade</h2></div><div class="seg scen"></div></div>
+  <div class="seg fleet"></div>
+  <div class="gs gsw">
+   <div class="g3" style="gap:10px">
+    <div class="panel"><h3>Investimento</h3><div class="inp" style="--c:1" data-keys="veic,tablet,acess,resN,implant,conting"></div></div>
+    <div class="panel"><h3>Custos mensais</h3><div class="inp" style="--c:1" data-keys="mot,net,manut,perdas,fixoBase,encTot"></div></div>
+    <div class="panel"><h3>Receita</h3><div class="inp" style="--c:1" data-keys="porPraca,cotasPraca,ocup,ticket,mesesRes"></div></div>
+   </div>
+   <div style="display:grid;gap:10px">
+    <div class="kpis" style="--kc:2">
+     <div class="kpi"><span>Investimento inicial</span><b data-o="capex" data-f="R2"></b></div>
+     <div class="kpi"><span>Capital com reserva</span><b data-o="capital" data-f="R2"></b></div>
+     <div class="kpi"><span>Cotas vendidas</span><b data-o="cotas" data-f="n1"></b></div>
+     <div class="kpi"><span>Faturamento mensal</span><b data-o="rec" data-f="R2"></b></div>
+     <div class="kpi"><span>Custos + encargos</span><b data-o="custoTot" data-f="R2"></b></div>
+     <div class="kpi hi"><span>Resultado mensal parcial</span><b data-o="res" data-f="R2"></b></div>
+     <div class="kpi"><span>Margem · equilíbrio</span><b><span data-o="margem" data-f="p1"></span> · <span data-o="be" data-f="cotas"></span></b></div>
+     <div class="kpi pk"><span>Payback em regime</span><b data-o="payback" data-f="mes"></b></div>
+    </div>
+    <div class="hb" id="labBars"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="reset">Restaurar premissas</button><button class="btn" data-act="csv">Exportar CSV</button></div>
+   </div>
+  </div>
+  <p class="note">Faturamento = praças × cotas por praça × ocupação × ticket; não supõe que mais carros vendem sozinhos. Tablets reserva = 1 a cada N carros. Payback em regime não inclui a rampa de vendas (veja o fluxo de caixa). Os valores ficam salvos neste navegador.</p>
+ </div>
+</section>
+
+<!-- 19 AUDIÊNCIA -->
+<section class="slide" data-t="Audiência">
+ <div class="in">
+  <span class="kick">Audiência potencial</span>
+  <h2><span data-o="passMes" data-f="n0"></span> passagens de passageiros por mês</h2>
+  <p class="lead"><span data-o="veic" data-f="n0"></span> carros × <span data-o="corr" data-f="n0"></span> corridas por dia × <span data-o="pax" data-f="n1"></span> passageiro por corrida. <span class="b h">Hipótese a medir no piloto</span></p>
+  <div class="kpis" style="--kc:4">
+   <div class="kpi"><span>Corridas por dia</span><b data-o="corrDia" data-f="n0"></b></div>
+   <div class="kpi"><span>Corridas por semana</span><b data-o="corrSem" data-f="n0"></b></div>
+   <div class="kpi"><span>Corridas por mês</span><b data-o="corrMes" data-f="n0"></b></div>
+   <div class="kpi"><span>Horas de viagem por mês</span><b data-o="horasMes" data-f="n0"></b></div>
+   <div class="kpi hi"><span>Passagens por dia</span><b data-o="passDia" data-f="n0"></b></div>
+   <div class="kpi hi"><span>Passagens por semana</span><b data-o="passSem" data-f="n0"></b></div>
+   <div class="kpi hi"><span>Passagens por mês</span><b data-o="passMes" data-f="n0"></b></div>
+   <div class="kpi hi"><span>Passagens por ano</span><b data-o="passAno" data-f="n0"></b></div>
+  </div>
+  <div class="g2">
+   <div class="card"><h3>Sensibilidade a passageiros por corrida</h3><div class="scroll" id="paxTable"></div></div>
+   <div class="card acc"><h3>O que esse número não é</h3><p>Não são pessoas únicas: o mesmo passageiro pode usar a rede várias vezes. Também não são leads, porque nem todos se interessam. O mês usa <span data-o="diasMes" data-f="n0"></span> dias; o ano usa 52 semanas de <span data-o="diasSem" data-f="n0"></span> dias, por isso mês × 12 não bate com o ano.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 20 SIM AUDIÊNCIA -->
+<section class="slide" data-t="Simulador de audiência">
+ <div class="in" style="gap:14px">
+  <span class="kick">Frequência de reprodução</span>
+  <h2>Quantas vezes cada anúncio aparece numa corrida</h2>
+  <div class="seg fleet"></div>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Premissas (editáveis)</h3><div class="inp" style="--c:4" data-keys="veic,corr,diasSem,diasMes,pax,durCorr,cotasPraca,durAd,extra,disp,aten"></div></div>
+    <div class="card"><h3>Mais anunciantes, menos frequência para cada um</h3><div class="scroll" id="cycleTable"></div></div>
+   </div>
+   <div style="display:grid;gap:10px;align-content:start">
+    <div class="kpis" style="--kc:2">
+     <div class="kpi"><span>Duração do ciclo</span><b><span data-o="loopMin" data-f="n2"></span> min</b></div>
+     <div class="kpi"><span>Repetições por corrida</span><b><span data-o="reps" data-f="n1"></span>×</b></div>
+     <div class="kpi"><span>Corridas com tablet operando</span><b data-o="eleg" data-f="n0"></b></div>
+     <div class="kpi"><span>Reproduções por cota/mês</span><b data-o="repro" data-f="n0"></b></div>
+     <div class="kpi hi"><span>Exposições potenciais por cota</span><b data-o="expo" data-f="n0"></b></div>
+     <div class="kpi pk"><span>Visualizações estimadas</span><b data-o="views" data-f="n0"></b></div>
+    </div>
+    <p class="note">Por cota em uma praça de <span data-o="vp" data-f="n0"></span> carros. Ciclo = cotas × duração + conteúdo extra. Repetições = duração da corrida ÷ ciclo. Reproduções = corridas × disponibilidade × repetições. Exposições = reproduções × passageiros. Visualizações = exposições × atenção.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 21 TRÁFEGO PAGO -->
+<section class="slide" data-t="Comparativo com tráfego pago">
+ <div class="in">
+  <span class="kick">Comparativo com tráfego pago</span>
+  <h2>Em custo por mil, o preço fica perto do Meta Ads</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="card"><h3>CPM por mil exposições <span class="b c">Calculado</span></h3><div class="hb" id="cpmBars"></div><p class="note" style="margin-top:8px">Nossa rede no cenário ativo (<span data-o="expo" data-f="n0"></span> exposições por cota). Na In Rides, a base são reproduções declaradas, não exposições de passageiros.</p></div>
+    <div class="card r"><h3>O mesmo volume no Meta Ads</h3><p><span data-o="expo" data-f="n0"></span> ÷ 1.000 × <span data-o="cpmMeta" data-f="R0"></span> de CPM = <b data-o="metaEq" data-f="R2"></b>. Nosso ticket é <b data-o="ticket" data-f="R0"></b>. Impressão digital e exposição dentro do carro não são equivalentes: o comparativo serve para calibrar preço, não para provar desempenho.</p></div>
+   </div>
+   <div style="display:grid;gap:12px">
+    <div class="card"><h3>Referências de mercado <span class="b r">Faixa indicativa</span></h3><table class="sm"><thead><tr><th>Canal</th><th>Métrica</th><th class="n">Faixa</th></tr></thead><tbody>
+     <tr><td>Facebook e Instagram</td><td>CPM</td><td class="n">R$ 8 a 45</td></tr>
+     <tr><td>YouTube</td><td>CPM</td><td class="n">R$ 10 a 40</td></tr>
+     <tr><td>Meta Ads</td><td>Visualização de vídeo</td><td class="n">R$ 0,02 a 0,15</td></tr>
+     <tr><td>YouTube</td><td>Visualização de vídeo</td><td class="n">R$ 0,05 a 0,30</td></tr>
+     <tr><td>In Rides</td><td>Por mil reproduções</td><td class="n">R$ 43 a 50</td></tr></tbody></table>
+     <p class="src" style="margin-top:6px">Trafius, CPM médio do Facebook Ads no Brasil 2026. Não são médias oficiais das plataformas.</p></div>
+    <div class="card"><h3>CPM por mensalidade</h3><div class="scroll" id="cpmTable"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 CPM CPV CPL CAC -->
+<section class="slide" data-t="CPM, CPV, CPL e CAC">
+ <div class="in" style="gap:14px">
+  <span class="kick">Resultado para o anunciante</span>
+  <h2>Do anúncio exibido ao cliente fechado</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Premissas do anunciante <span class="b h">Hipótese</span></h3><div class="inp" style="--c:3" data-keys="ticket,aten,convLead,convVenda,ticketCli,cpmMeta"></div></div>
+    <div class="g2" style="gap:12px">
+     <div class="card"><h3>Atenção</h3><div id="atTable"></div></div>
+     <div class="card"><h3>Conversão em lead</h3><div id="leadTable"></div></div>
+    </div>
+   </div>
+   <div style="display:grid;gap:10px;align-content:start">
+    <div class="kpis" style="--kc:2">
+     <div class="kpi"><span>CPM potencial</span><b data-o="cpm" data-f="R2"></b></div>
+     <div class="kpi"><span>Custo por visualização (CPV)</span><b data-o="cpv" data-f="R3"></b></div>
+     <div class="kpi"><span>Leads estimados</span><b data-o="leads" data-f="n1"></b></div>
+     <div class="kpi"><span>Custo por lead (CPL)</span><b data-o="cpl" data-f="R2"></b></div>
+     <div class="kpi"><span>Clientes estimados</span><b data-o="clientes" data-f="n1"></b></div>
+     <div class="kpi"><span>CAC de mídia</span><b data-o="cac" data-f="R2"></b></div>
+     <div class="kpi pk"><span>Receita do anunciante</span><b data-o="recCli" data-f="R2"></b></div>
+     <div class="kpi hi"><span>ROAS estimado</span><b><span data-o="roas" data-f="n2"></span>×</b></div>
+    </div>
+    <p class="note">Leads = passagens elegíveis × conversão. CPL = mensalidade ÷ leads. CAC de mídia = mensalidade ÷ clientes; o CAC completo inclui os demais custos de venda. Não prometer leads ou vendas sem histórico.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 23 PLANOS -->
+<section class="slide" data-t="Planos comerciais">
+ <div class="in" style="gap:14px">
+  <span class="kick">Planos comerciais <span class="b h">Preços para teste</span></span>
+  <h2>Quatro planos, todos com a praça inteira de carros</h2>
+  <div class="plans">
+   <div class="plan"><span class="note">Primeiros 5 clientes</span><h3>Fundadores</h3><div class="big">R$ 497</div><ul><li>Anúncio de 15 s</li><li>QR code rastreável</li><li>Relatório mensal</li><li>1 cota</li></ul></div>
+   <div class="plan f"><span class="note">Plano principal</span><h3>Standard</h3><div class="big">R$ 597</div><ul><li>Frequência padrão</li><li>QR code individual</li><li>Relatório de reproduções</li><li>1 cota</li></ul></div>
+   <div class="plan"><span class="note">Mais presença</span><h3>Performance</h3><div class="big">R$ 997</div><ul><li>Frequência ampliada</li><li>Acompanhamento de leads</li><li>Campanha personalizada</li><li>2 cotas</li></ul></div>
+   <div class="plan"><span class="note">Sujeito a disponibilidade</span><h3>Exclusividade</h3><div class="big">R$ 1.497</div><ul><li>Único do segmento</li><li>Frequência negociada</li><li>Relatório completo</li><li>2 cotas (hipótese)</li></ul></div>
+  </div>
+  <div class="gs">
+   <div class="panel"><h3>Monte a carteira de uma praça</h3><div class="inp" style="--c:4" data-keys="pFund,pStd,pPerf,pExc"></div><p class="warn" id="capWarn" hidden></p></div>
+   <div class="kpis" style="--kc:2">
+    <div class="kpi"><span>Clientes</span><b data-o="cliCart" data-f="n0"></b></div>
+    <div class="kpi"><span>Cotas ocupadas</span><b><span data-o="cotasCart" data-f="n0"></span>/<span data-o="cotasPraca" data-f="n0"></span></b></div>
+    <div class="kpi hi"><span>Faturamento mensal</span><b data-o="recCart" data-f="R0"></b></div>
+    <div class="kpi"><span>Receita por cota</span><b data-o="recCotaCart" data-f="R2"></b></div>
+   </div>
+  </div>
+  <p class="note">Política: contrato inicial de 3 meses, pagamento antecipado, produção de vídeo à parte, renovação com base na entrega. Não vender 20 cotas comuns e depois somar frequência premium: isso compromete todos os contratos.</p>
+ </div>
+</section>
+
+<!-- 24 FATURAMENTO -->
+<section class="slide" data-t="Faturamento e rentabilidade">
+ <div class="in">
+  <span class="kick">Faturamento e rentabilidade</span>
+  <h2>Com <span data-o="be" data-f="n0"></span> cotas a operação se paga</h2>
+  <div class="gs">
+   <div class="card"><h3>Faturamento e resultado por número de anunciantes <span class="b c">Calculado</span></h3><div class="fig" id="figAnunc"></div></div>
+   <div style="display:grid;gap:12px">
+    <div class="card"><h3>Efeito do ticket com <span data-o="cotasR" data-f="n0"></span> anunciantes</h3><div class="scroll" id="ticketTable"></div></div>
+    <div class="card r"><h3>Carteira cheia (<span data-o="capCotas" data-f="n0"></span> cotas)</h3><p>Receita de <b data-o="recFull" data-f="R2"></b>, resultado de <b data-o="resFull" data-f="R2"></b> e payback em regime de <b data-o="paybackFull" data-f="mes"></b>. Supõe todos os contratos ativos desde o início: não é previsão de prazo.</p></div>
+   </div>
+  </div>
+  <p class="note">Custos e encargos do cenário ativo (<span data-o="cenNome"></span>). Resultado parcial: não inclui pró-labore, depreciação nem juros.</p>
+ </div>
+</section>
+
+<!-- 25 EQUILÍBRIO -->
+<section class="slide" data-t="Ponto de equilíbrio">
+ <div class="in">
+  <span class="kick">Ponto de equilíbrio</span>
+  <h2>Quantas cotas pagam a operação</h2>
+  <div class="gs">
+   <div class="card"><div class="scroll" id="beTable"></div></div>
+   <div style="display:grid;gap:12px">
+    <div class="kpis" style="--kc:2"><div class="kpi"><span>Receita líquida por cota</span><b data-o="liqCota" data-f="R2"></b></div><div class="kpi hi"><span>Equilíbrio no cenário ativo</span><b data-o="be" data-f="cotas"></b></div></div>
+    <div class="card s"><h3>Fórmula</h3><p>Receita líquida por cota = ticket × (1 − encargos).<br>Equilíbrio = custo mensal ÷ receita líquida por cota, arredondado para cima.</p></div>
+    <div class="card acc"><p>No cenário prudente, com R$ 597, dez cotas deixam a operação praticamente zerada. A margem de segurança vem de vender a 11ª cota em diante.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 26 6 x 15 -->
+<section class="slide" data-t="Seis ou 15 veículos">
+ <div class="in">
+  <span class="kick">Começar menor?</span>
+  <h2>Seis carros arriscam menos capital, mas não rendem mais</h2>
+  <div class="gs">
+   <div class="card"><div class="scroll" id="cmpTable"></div></div>
+   <div style="display:grid;gap:12px">
+    <div class="card r"><h3>Como foi calculado</h3><p>Mesmas premissas do cenário ativo e a mesma ocupação. O ticket da rede de 6 carros é proporcional: <span data-o="ticket" data-f="R0"></span> × 6 ÷ 15.</p></div>
+    <div class="card acc"><h3>Cuidado</h3><p>Uma rede menor tem custo comercial parecido e atrai menos anunciantes. No cenário prudente, 6 carros com R$ 1.800 de estrutura fixa ficam no vermelho. Começar pequeno reduz o capital em risco, mas não garante rentabilidade.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 27 ESCALA -->
+<section class="slide" data-t="Potencial de escala">
+ <div class="in" style="gap:14px">
+  <span class="kick">Escala por praças</span>
+  <h2>Cada praça de carros vende o próprio inventário</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="panel"><h3>Simulador de expansão</h3><div class="inp" style="--c:3" data-keys="veic,porPraca,cotasPraca,ocup,ticket,bloco50"></div><div class="seg fleet"></div></div>
+    <div class="kpis" style="--kc:3">
+     <div class="kpi"><span>Praças equivalentes</span><b data-o="pracas" data-f="n1"></b></div>
+     <div class="kpi"><span>Cotas vendidas</span><b data-o="cotas" data-f="n1"></b></div>
+     <div class="kpi"><span>Faturamento anualizado</span><b data-o="recAno" data-f="R0"></b></div>
+     <div class="kpi"><span>Faturamento mensal</span><b data-o="rec" data-f="R0"></b></div>
+     <div class="kpi"><span>Custos antes de encargos</span><b data-o="opex" data-f="R0"></b></div>
+     <div class="kpi hi"><span>Resultado mensal</span><b data-o="res" data-f="R0"></b></div>
+    </div>
+   </div>
+   <div class="card"><h3>Projeção por tamanho de frota <span class="b c">Calculado</span></h3><div class="fig" id="figScale" style="height:230px"></div><div class="scroll" id="scaleTable"></div></div>
+  </div>
+  <p class="note">Mostra o potencial matemático, não demanda garantida. Uma empresa pode comprar várias praças, então cotas não são clientes únicos. Em escala real é preciso dimensionar equipe, logística, seguros e gestão comercial.</p>
+ </div>
+</section>
+
+<!-- 28 FLUXO -->
+<section class="slide" data-t="Fluxo de caixa">
+ <div class="in" style="gap:14px">
+  <span class="kick">Projeção de caixa</span>
+  <h2>Os primeiros meses consomem caixa enquanto a carteira se forma</h2>
+  <div class="gs">
+   <div class="card"><h3>Resultado mensal e caixa acumulado após o investimento</h3><div class="fig" id="figCash" style="height:330px"></div><p class="note" style="margin-top:6px">Rampa de vendas: 25%, 45%, 65%, 80% e 90% da meta nos cinco primeiros meses, 100% a partir do sexto.</p></div>
+   <div style="display:grid;gap:10px">
+    <div class="kpis" style="--kc:2"><div class="kpi"><span>Payback em regime</span><b data-o="payback" data-f="mes"></b></div><div class="kpi hi"><span>Payback desde o início</span><b data-o="paybackIni" data-f="mes"></b></div></div>
+    <div class="scroll" id="cashTable"></div>
+   </div>
+  </div>
+  <p class="note">A diferença entre os dois paybacks é o tempo de formação da carteira. Por isso a reserva de caixa é fundamental.</p>
+ </div>
+</section>
+
+<!-- 29 ANUNCIANTES -->
+<section class="slide" data-t="Aquisição de anunciantes">
+ <div class="in" style="gap:14px">
+  <span class="kick">Canais de aquisição · anunciantes</span>
+  <h2>Venda B2B consultiva para empresas de Belém</h2>
+  <div class="g3">
+   <div class="card"><h3>Segmentos prioritários</h3><table class="sm"><tbody>
+    <tr><td>Incorporadoras e imobiliárias</td><td><span class="imp a">Muito alto</span></td></tr>
+    <tr><td>Clínicas odontológicas e de estética</td><td><span class="imp a">Muito alto</span></td></tr>
+    <tr><td>Faculdades, cursos e escolas de negócios</td><td><span class="imp">Alto</span></td></tr>
+    <tr><td>Concessionárias e lojas de móveis</td><td><span class="imp">Alto</span></td></tr>
+    <tr><td>Restaurantes, academias e eventos</td><td><span class="imp">Alto</span></td></tr>
+    <tr><td>Varejo, hotéis e serviços</td><td><span class="imp">Médio/alto</span></td></tr></tbody></table>
+    <p class="note" style="margin-top:6px">Cliente ideal: já investe em marketing, rastreia contatos e aceita contrato de 3 meses.</p></div>
+   <div class="card"><h3>Canais</h3><table class="sm"><tbody>
+    <tr><td>Networking empresarial</td><td><span class="imp a">Muito alta</span></td></tr>
+    <tr><td>Prospecção ativa (WhatsApp, LinkedIn, telefone)</td><td><span class="imp a">Muito alta</span></td></tr>
+    <tr><td>Visitas com demonstração do tablet</td><td><span class="imp a">Muito alta</span></td></tr>
+    <tr><td>Agências de marketing (comissão)</td><td><span class="imp">Alta</span></td></tr>
+    <tr><td>Indicações e associações comerciais</td><td><span class="imp">Alta</span></td></tr>
+    <tr><td>Landing page, conteúdo e tráfego pago</td><td><span class="imp">Média</span></td></tr></tbody></table></div>
+   <div style="display:grid;gap:10px">
+    <div class="panel"><h3>Funil comercial <span class="b h">Hipótese</span></h3><div class="inp" style="--c:2" data-keys="metaCli,fReun,fProp,fCont"></div></div>
+    <div class="hb" id="funnelBars"></div>
+    <p class="note">Conversão total de <b data-o="convTot" data-f="p1"></b>. Medir e ajustar depois das primeiras semanas.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 30 MOTORISTAS AQUISIÇÃO -->
+<section class="slide" data-t="Aquisição de motoristas">
+ <div class="in">
+  <span class="kick">Canais de aquisição · motoristas</span>
+  <h2>Recrutar quem roda muito e cuida do carro</h2>
+  <div class="g3">
+   <div class="card"><h3>Onde encontrar</h3><ul class="clean"><li>Grupos de WhatsApp e comunidades de Uber e 99</li><li>Associações de motoristas</li><li>Indicação com bônus após período mínimo</li><li>Locadoras e empresas de frota</li><li>Postos, oficinas e lava-jatos</li><li>Landing page com lista de espera</li></ul></div>
+   <div class="card"><h3>Critérios de seleção</h3><ul class="clean"><li>Boa frequência de trabalho durante a semana</li><li>Número relevante de viagens</li><li>Carro em bom estado e compatível</li><li>Documentação regular</li><li>Aceita monitoramento do equipamento</li><li>Assina o comodato, com foto da instalação</li></ul></div>
+   <div class="card r"><h3>Proposta ao motorista</h3><ul class="clean"><li>Tablet sem custo de aquisição</li><li>Instalação, internet e manutenção por conta da empresa</li><li>Pagamento mensal de até <b data-o="mot" data-f="R0"></b></li><li>Bônus por desempenho e por indicação</li><li>Suporte técnico</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 31 ARQUITETURA -->
+<section class="slide" data-t="Arquitetura tecnológica">
+ <div class="in">
+  <span class="kick">Tecnologia</span>
+  <h2>Começar com ferramentas prontas, depois plataforma própria</h2>
+  <div class="g2">
+   <div class="card s"><h3>Fase 1 · MVP</h3><table class="sm"><tbody>
+    <tr><td>AbleSign</td><td>Distribuição dos anúncios</td></tr>
+    <tr><td>ManageEngine MDM</td><td>Segurança e gestão dos tablets</td></tr>
+    <tr><td>Chips M2M/IoT</td><td>Conectividade</td></tr>
+    <tr><td>Google Sheets ou CRM</td><td>Gestão comercial</td></tr>
+    <tr><td>WhatsApp Business</td><td>Atendimento</td></tr>
+    <tr><td>QR codes por campanha</td><td>Rastreamento de interações</td></tr></tbody></table></div>
+   <div class="card r"><h3>Fase 2 · plataforma própria</h3><table class="sm"><tbody>
+    <tr><td>GitHub</td><td>Código e versões</td></tr>
+    <tr><td>Vercel</td><td>Portal web (plano comercial, não o Hobby)</td></tr>
+    <tr><td>Supabase</td><td>Banco, autenticação, storage e RLS</td></tr>
+    <tr><td>Player Android próprio</td><td>Quiosque, cache offline, fila de eventos</td></tr>
+    <tr><td>Supabase Storage ou R2</td><td>Arquivos dos anúncios</td></tr></tbody></table></div>
+  </div>
+  <div class="g3">
+   <div class="card"><h3>Portal administrativo</h3><p>Frota, motoristas, tablets e chips, campanhas e playlists, contratos, cobranças, manutenção, disponibilidade, estoque e dashboard financeiro.</p></div>
+   <div class="card"><h3>Portal do anunciante</h3><p>Campanhas, veículos, reproduções, audiência estimada, leituras de QR, leads, CPL, pagamentos e relatórios para baixar.</p></div>
+   <div class="card"><h3>Portal do motorista</h3><p>Equipamento vinculado, horas ativas, metas, remuneração, histórico de pagamentos, suporte e contrato.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 32 MENSURAÇÃO -->
+<section class="slide" data-t="Mensuração e antifraude">
+ <div class="in">
+  <span class="kick">Mensuração</span>
+  <h2>Separar o que foi exibido, quem podia ver e quem viu</h2>
+  <div class="g3">
+   <div class="card s"><h3>1. Reprodução</h3><p>O vídeo rodou no tablet. Registro comprovado (proof of play).</p></div>
+   <div class="card s"><h3>2. Exposição potencial</h3><p>Havia passageiro durante a reprodução. Estimado, depende de método validado.</p></div>
+   <div class="card r"><h3>3. Atenção</h3><p>O passageiro de fato olhou. A validar com pesquisas voluntárias e interações, sem câmera.</p></div>
+  </div>
+  <div class="gs">
+   <div class="card"><h3>Painel de operações <span class="b h">Dados ilustrativos</span></h3><table class="sm"><thead><tr><th>Veículo</th><th>Status</th><th class="n">Tempo ativo</th></tr></thead><tbody>
+    <tr><td>CAR-001</td><td class="pos">● Online</td><td class="n">8h20</td></tr>
+    <tr><td>CAR-002</td><td class="pos">● Online</td><td class="n">7h15</td></tr>
+    <tr><td>CAR-003</td><td class="neg">● Offline</td><td class="n">2h10</td></tr>
+    <tr><td>CAR-004</td><td class="pos">● Online</td><td class="n">9h05</td></tr>
+    <tr><td>CAR-005</td><td class="pos">● Online</td><td class="n">6h40</td></tr></tbody></table>
+    <p class="note" style="margin-top:6px">Tablet online não quer dizer passageiro a bordo.</p></div>
+   <div class="card"><h3>Indicadores do sistema</h3><p style="font-size:14.5px">Uptime, proof of play, sessões elegíveis, audiência potencial, frequência, leituras de QR, cliques, leads, CPL, conversões informadas, CAC de mídia e renovação.</p><h3 style="margin-top:10px">Fluxo do lead</h3><p style="font-size:14.5px">Anúncio → QR code → página ou WhatsApp → contato comercial → origem identificada → conversão acompanhada. Sem reconhecimento facial e sem dado pessoal além do necessário (LGPD).</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 33 RISCOS -->
+<section class="slide" data-t="Riscos e mitigação">
+ <div class="in" style="gap:14px">
+  <span class="kick">Riscos</span>
+  <h2>O maior risco não é o tablet, é vender e renovar</h2>
+  <div class="risk">
+   <div><b>Furto do tablet</b><span class="imp a">Alto</span><br>Suporte seguro, MDM, bloqueio remoto e reserva</div>
+   <div><b>Roubo do veículo</b><span class="imp a">Alto</span><br>IMEI registrado, chip bloqueado, seguro</div>
+   <div><b>Não devolução</b><span class="imp a">Alto</span><br>Comodato e inventário patrimonial</div>
+   <div><b>Quebra e bateria</b><span class="imp">Médio</span><br>Película, manutenção preventiva e reservas</div>
+   <div><b>Superaquecimento</b><span class="imp a">Alto</span><br>Testes térmicos e protocolo de retirada</div>
+   <div><b>Acidente com o suporte</b><span class="imp cr">Crítico</span><br>Fixação segura e avaliação profissional</div>
+   <div><b>Motorista desliga a tela</b><span class="imp a">Alto</span><br>Monitoramento e pagamento variável</div>
+   <div><b>Fraude de horas</b><span class="imp a">Alto</span><br>Auditoria e validação das sessões</div>
+   <div><b>Tablet sem passageiro</b><span class="imp a">Alto</span><br>Separar reprodução de audiência</div>
+   <div><b>Pouca atenção e poucos leads</b><span class="imp a">Alto</span><br>Ofertas relevantes e testes amostrais</div>
+   <div><b>Incômodo do passageiro</b><span class="imp a">Alto</span><br>Sem som e opção de desligar</div>
+   <div><b>Falta de internet</b><span class="imp">Baixo</span><br>Reprodução offline</div>
+   <div><b>Inadimplência</b><span class="imp">Médio</span><br>Pagamento antecipado e suspensão</div>
+   <div><b>Baixa renovação</b><span class="imp a">Alto</span><br>Relatórios e acompanhamento comercial</div>
+   <div><b>Novos concorrentes</b><span class="imp a">Alto</span><br>Rede de parceiros e relacionamento</div>
+   <div><b>Regras de apps e prefeitura</b><span class="imp cr">Crítico</span><br>Validação jurídica antes de operar</div>
+  </div>
+  <div class="card r"><h3>Reserva para manutenção e perdas <span class="b c">Calculado</span></h3><p><span data-o="veic" data-f="n0"></span> carros × (<span data-o="manut" data-f="R0"></span> + <span data-o="perdas" data-f="R0"></span>) = <b data-o="provMes" data-f="R0"></b> por mês ou <b data-o="provAno" data-f="R0"></b> por ano. É premissa de planejamento, não substitui seguro: recalibrar com as perdas reais.</p></div>
+ </div>
+</section>
+
+<!-- 34 JURÍDICO -->
+<section class="slide" data-t="Jurídico e regulatório">
+ <div class="in">
+  <span class="kick">Jurídico e regulatório</span>
+  <h2>Condição necessária antes do lançamento</h2>
+  <div class="g2">
+   <div class="card"><h3>O que verificar</h3><ul class="clean"><li>Termos e condições da Uber e da 99</li><li>Regulamentação municipal de Belém</li><li>Normas do CONTRAN sobre equipamentos no veículo</li><li>Segurança do passageiro e responsabilidade civil</li><li>Autorização do proprietário do carro</li><li>Contratos de comodato e de serviços publicitários</li><li>CNAE e tributação</li><li>LGPD, política de privacidade e de dados</li><li>CONAR e restrições de publicidade médica e financeira</li></ul></div>
+   <div style="display:grid;gap:12px">
+    <div class="card acc"><h3>Situação hoje</h3><p>Não há autorização formal para a operação nem confirmação de compatibilidade com todas as regras locais e contratuais.</p></div>
+    <div class="card r"><h3>Propaganda eleitoral</h3><p>O TSE proibiu propaganda eleitoral em carros de aplicativo nas eleições de 2026. Deixar fora do catálogo.</p></div>
+    <div class="card s"><h3>Marca</h3><p>"Proposta Anúncio Uber" é nome provisório e não indica parceria com a Uber. O ideal é criar marca própria para atuar também com 99, táxi e transfer.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 35 SWOT -->
+<section class="slide" data-t="Análise SWOT">
+ <div class="in">
+  <span class="kick">SWOT</span>
+  <h2>Forças, fraquezas, oportunidades e ameaças</h2>
+  <div class="swot">
+   <div class="card s"><h3>Forças</h3><ul><li>Receita recorrente</li><li>Investimento inicial acessível</li><li>Público em renovação e exposição prolongada</li><li>Reprodução offline e mensuração</li><li>Conhecimento do mercado local</li></ul></div>
+   <div class="card"><h3>Fraquezas</h3><ul><li>Dependência dos motoristas</li><li>Audiência e atenção ainda não validadas</li><li>Manutenção física e risco de furto</li><li>Venda comercial contínua</li><li>Baixa barreira tecnológica</li></ul></div>
+   <div class="card r"><h3>Oportunidades</h3><ul><li>Empresas buscando canais novos</li><li>Crescimento da mídia digital em ambientes físicos</li><li>Parcerias com agências</li><li>Novas cidades, licenciamento e franquia</li><li>Plataforma própria e integração com CRM</li></ul></div>
+   <div class="card"><h3>Ameaças</h3><ul><li>Concorrentes estabelecidos</li><li>Restrições das plataformas de transporte</li><li>Mudanças regulatórias</li><li>Rejeição dos passageiros</li><li>Guerra de preços e aumento de custos</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 36 ROADMAP -->
+<section class="slide" data-t="Roadmap de 90 dias">
+ <div class="in" style="gap:14px">
+  <span class="kick">Implantação</span>
+  <h2>Vender antes de escalar: os primeiros 90 dias</h2>
+  <ol class="steps">
+   <li><h3>Dias 1–15 · Validação</h3>Entrevistar 20 empresários e 15 a 20 motoristas. Três cotações de equipamento, internet e seguro. Checar o jurídico e montar a demonstração.</li>
+   <li><h3>Dias 16–30 · Protótipo</h3>Instalar em 3 carros. Testar calor, energia, suporte, quiosque, internet, offline, QR e conforto do passageiro.</li>
+   <li><h3>Dias 31–45 · Pré-venda</h3>Demonstrações e contratos trimestrais. Meta de pelo menos 8 contratos antes de expandir.</li>
+   <li><h3>Dias 46–60 · 15 carros</h3>Comprar o restante só depois dos testes. Configurar sistemas, cadastrar motoristas e iniciar a operação.</li>
+   <li><h3>Dias 61–90 · Decisão</h3>Medir disponibilidade, dados, QR, renovação, custos reais e margem. Decidir entre manter 15 ou ir para 30.</li>
+  </ol>
+  <div class="gs">
+   <div class="card"><h3>Critérios para expandir <span class="note" id="chkCount"></span></h3><div class="check g2" id="checklist" style="gap:2px 16px"></div></div>
+   <div class="card"><h3>Metas propostas</h3><table class="sm"><tbody>
+    <tr><td>Disponibilidade dos tablets</td><td class="n">≥ 90%</td></tr>
+    <tr><td>Renovação dos anunciantes</td><td class="n">≥ 70%</td></tr>
+    <tr><td>Ocupação comercial</td><td class="n">≥ 70%</td></tr>
+    <tr><td>Receita acima do equilíbrio</td><td class="n">2 meses seguidos</td></tr>
+    <tr><td>Incidentes críticos</td><td class="n">zero</td></tr>
+    <tr><td>Margem operacional</td><td class="n">≥ 20%</td></tr></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<!-- 37 INVESTIDORES -->
+<section class="slide" data-t="Proposta para investidores">
+ <div class="in" style="gap:14px">
+  <span class="kick">Investidores</span>
+  <h2>Cerca de <span data-o="capPrudK" data-f="R0"></span> para um piloto prudente de 15 carros</h2>
+  <div class="gs">
+   <div style="display:grid;gap:12px">
+    <div class="card"><h3>Opções de capital <span class="b c">Calculado</span></h3><div class="scroll" id="capTable"></div></div>
+    <div class="card"><h3>Cenários de potencial (premissas prudentes)</h3><div class="scroll" id="potTable"></div></div>
+   </div>
+   <div style="display:grid;gap:12px">
+    <div class="card"><h3>Destino do capital no cenário ativo</h3><div class="hb" id="useBars"></div><p class="note" style="margin-top:8px">Total de <b data-o="capital" data-f="R2"></b> com <span data-o="mesesRes" data-f="n0"></span> meses de reserva.</p></div>
+    <div class="card r"><h3>Como investir</h3><p>Liberar o capital por etapas, com expansão condicionada aos indicadores do piloto. O investidor pode trazer também relacionamento com anunciantes e apoio operacional.</p></div>
+    <div class="card acc"><p>Não há valuation, participação ou instrumento de investimento definido. Isso só deve ser discutido depois da validação inicial.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 38 AVALIAÇÃO -->
+<section class="slide" data-t="Avaliação estratégica">
+ <div class="in">
+  <span class="kick">Avaliação preliminar</span>
+  <h2>Vender antes de escalar. Validar antes de investir. Medir antes de prometer.</h2>
+  <div class="gs">
+   <div class="card"><h3>Notas qualitativas <span class="b h">Opinião, não resultado</span></h3><div id="scores" style="display:grid;gap:8px;margin-top:6px"></div></div>
+   <div style="display:grid;gap:12px">
+    <div class="card r"><h3>Primeira meta</h3><p>Cinco anunciantes fundadores, teste em poucos carros e avanço para 15 quando houver viabilidade técnica, jurídica e comercial demonstrada.</p></div>
+    <div class="card s"><h3>O ativo de verdade</h3><p>No longo prazo, o valor da empresa está na rede de distribuição, nos contratos recorrentes, na inteligência dos dados e no relacionamento com o mercado local, e não nos equipamentos.</p></div>
+    <div class="card acc"><h3>Quatro pilares a validar juntos</h3><p>Demanda dos anunciantes, adesão dos motoristas, segurança da instalação e capacidade de comprovar a entrega.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 39 FONTES -->
+<section class="slide" data-t="Fontes e referências">
+ <div class="in">
+  <span class="kick">Fontes e referências</span>
+  <h2>De onde vêm os dados</h2>
+  <div class="refs">
+   <h3>Mercado e motoristas</h3><ul>
+    <li><a href="https://iabbrasil.com.br/pesquisa-digital-adspend-2026/">IAB Brasil: Digital AdSpend 2026</a></li>
+    <li><a href="https://www.meioemensagem.com.br/midia/iab-publicidade-digital-atinge-r-427-bilhoes-em-2025">Meio &amp; Mensagem: publicidade digital de R$ 42,7 bi</a></li>
+    <li><a href="https://www.meioemensagem.com.br/midia/cenp-meios-mercado-cresceu-1217-em-2024-e-superou-r-26-bilhoes">Meio &amp; Mensagem: Cenp-Meios 2024</a></li>
+    <li><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2012-agencia-de-noticias/noticias/44806-numero-de-trabalhadores-por-aplicativos-cresceu-25-4-entre-2022-e-2024.html">IBGE: trabalhadores por aplicativo 2022–2024</a></li>
+    <li><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2025-10/trabalhador-por-aplicativo-ganha-mais-porem-tem-jornadas-mais-longas">Agência Brasil: renda e jornada</a></li>
+    <li><a href="https://trafius.com.br/blog/cpm-medio-facebook-ads-brasil-2026">Trafius: CPM médio no Brasil 2026</a></li>
+    <li><a href="https://www.nyc.gov/assets/tlc/downloads/pdf/interior_advertising_provider_report.pdf">NYC TLC: relatório de publicidade interna</a></li></ul>
+   <h3>Concorrentes diretos</h3><ul>
+    <li><a href="https://www.inrides.com.br/">In Rides</a></li>
+    <li><a href="https://carmidia-digital.webnode.page/ver-tabela-de-precos/">Carmídia Digital: tabela de preços</a></li>
+    <li><a href="https://www.setacarmidia.com.br/">Seta Carmídia</a></li>
+    <li><a href="https://gomidiacar.com.br/">GoMídia Car</a></li>
+    <li><a href="https://www.doohmob.com.br/">Doohmob</a></li>
+    <li><a href="https://videocar.com.br/">Video Car</a></li>
+    <li><a href="https://canaltech.com.br/startup/kovi-investe-r-5-milhoes-em-startup-que-poe-anuncios-em-tablets-nos-carros-198049/">Canaltech: Kovi investe na Zanzar</a></li>
+    <li><a href="https://tapappqr.com/advertise">TAP Advertising</a></li>
+    <li><a href="https://www.bluelinemedia.com/taxi-advertising">Blue Line Media</a></li></ul>
+   <h3>Indiretos e mídia indoor</h3><ul>
+    <li><a href="https://www.uber.com/br/pt-br/advertising/specs/">Uber Advertising: formatos</a></li>
+    <li><a href="https://www.meioemensagem.com.br/marketing/uber-advertising-atinge-receita-global-de-us-15-bilhao">Meio &amp; Mensagem: Uber Advertising US$ 1,5 bi</a></li>
+    <li><a href="https://anuncie.helloo.com.br/">Helloo</a> · <a href="https://placemidia.com.br/">Place Mídia</a> · <a href="https://blipei.com.br/tv">Blipei TV</a> · <a href="https://www.outooh.com.br/">OUT!OOH</a></li></ul>
+   <h3>Equipamentos e conectividade</h3><ul>
+    <li><a href="https://www.olx.com.br/informatica/tablets-e-readers/estado-pa/belem">OLX: tablets em Belém</a></li>
+    <li><a href="https://www.magazineluiza.com.br/busca/tablet%2Bsamsung%2Bgalaxy%2Btab%2Ba9%2B64gb/">Magazine Luiza: Galaxy Tab A9</a></li>
+    <li><a href="https://tecnoblog.net/achados/galaxy-tab-a9-tablet-samsung-barato-em-oferta-tem-4g-e-tela-de-87/">Tecnoblog: preço do Galaxy Tab A9 4G</a></li>
+    <li><a href="https://marketplaceiot.arqia.com.br/">Arqia</a> · <a href="https://iotconect.com.br/">IoT Conect</a> · <a href="https://datatem.com.br/">Datatem</a></li></ul>
+   <h3>Sistemas</h3><ul>
+    <li><a href="https://www.ablesign.tv/">AbleSign</a> · <a href="https://www.manageengine.com/mobile-device-management/">ManageEngine MDM</a></li>
+    <li><a href="https://xibosignage.com/">Xibo</a> · <a href="https://www.yodeck.com/">Yodeck</a> · <a href="https://www.optisigns.com/">OptiSigns</a></li>
+    <li><a href="https://vercel.com/pricing">Vercel: preços</a> · <a href="https://supabase.com/pricing">Supabase: preços</a></li></ul>
+   <h3>Jurídico</h3><ul>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">LGPD, Lei 13.709/2018</a></li>
+    <li><a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran">Resoluções do CONTRAN</a></li>
+    <li><a href="https://www.uber.com/br/pt-br/legal/general-terms-of-use/">Termos gerais da Uber</a></li>
+    <li><a href="https://garagem360.com.br/?p=320348">Garagem360: TSE e carros de aplicativo</a></li></ul>
+  </div>
+  <p class="note">Levantamento de novembro de 2026. Preços e condições de fornecedores não foram reconfirmados: confirme antes de contratar. Não há resultados operacionais, contratos fechados nem taxas de conversão validadas para este projeto.</p>
+ </div>
+</section>
+
+<nav class="nav" id="nav">
+ <button class="ib" id="prev" aria-label="Slide anterior">‹</button>
+ <button class="ib" id="menuBtn" aria-label="Índice de slides" title="Índice (M)">☰</button>
+ <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ <span class="ttl" id="ttl"></span>
+ <div class="seg scen" aria-label="Cenário"></div>
+ <button class="ib" id="fs" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+ <button class="ib" id="next" aria-label="Próximo slide">›</button>
+</nav>
+</div>
+
+<div class="menu" id="menu" hidden><div class="box" role="dialog" aria-label="Índice de slides"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>Índice</h3><button class="btn" id="menuClose">Fechar</button></div><ol id="menuList"></ol></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+/* ---------- formatação ---------- */
+const nf=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const R=(n,d=2)=>Number.isFinite(n)?(n<0?'-':'')+'R$ '+nf(Math.abs(n),d):'—';
+const RK=n=>{if(!Number.isFinite(n))return'—';const a=Math.abs(n),s=n<0?'-':'';return a>=1e6?s+'R$ '+nf(a/1e6,2)+' mi':a>=1e4?s+'R$ '+nf(a/1e3,0)+' mil':s+'R$ '+nf(a,0)};
+const FMT={n0:v=>nf(v,0),n1:v=>nf(v,1),n2:v=>nf(v,2),R0:v=>R(v,0),R2:v=>R(v,2),R3:v=>R(v,3),p1:v=>Number.isFinite(v)?nf(v,1)+'%':'—',
+ mes:v=>Number.isFinite(v)?nf(v,1)+' meses':'não se paga',cotas:v=>Number.isFinite(v)?nf(v,0)+' cotas':'não fecha',h1:v=>nf(v,1)+' h',t:v=>v};
+/* ---------- premissas ---------- */
+const META={veic:['Veículos',1,1],tablet:['Tablet (R$)',10],suporte:['Suporte (R$)',5],cabo:['Cabo USB 2 m (R$)',5],carreg:['Carregador 12 V (R$)',5],outros:['Película, organizadores e chip (R$)',5],instal:['Instalação (R$/carro)',5],
+ resN:['1 tablet reserva a cada (carros)',1,1],kitRes:['Kit reposição por reserva (R$)',10],implant:['Implantação e jurídico (R$)',100],conting:['Contingência (%)',1],
+ mot:['Motorista (R$/carro)',10],net:['Internet (R$/carro)',1],manut:['Manutenção (R$/carro)',5],perdas:['Perdas e furtos (R$/carro)',5],adm:['Administração (R$/mês)',50],sist:['Sistemas (R$/mês)',50],mkt:['Marketing (R$/mês)',50],logi:['Logística (R$/mês)',50],bloco50:['Extra por bloco de 50 carros (R$)',100],
+ imp:['Impostos (%)',.5],com:['Comissões (%)',1],inad:['Inadimplência (%)',.5],mesesRes:['Meses de reserva',1],
+ porPraca:['Carros por praça',1,1],cotasPraca:['Cotas por praça',1,1],ocup:['Ocupação comercial (%)',5],ticket:['Ticket por cota (R$)',10],
+ corr:['Corridas por carro/dia',1],diasSem:['Dias/semana',1],diasMes:['Dias/mês',1],pax:['Passageiros/corrida',.1],durCorr:['Duração da corrida (min)',1,1],durAd:['Duração do anúncio (s)',5,1],extra:['Conteúdo extra/ciclo (s)',10],disp:['Disponibilidade (%)',5],aten:['Atenção (%)',5],
+ convLead:['Conversão em lead (%)',.1],convVenda:['Conversão em venda (%)',1],ticketCli:['Ticket do cliente (R$)',100],cpmMeta:['CPM Meta Ads (R$)',1],
+ mbVideo:['Vídeo (MB)',.5],atualiz:['Atualizações/mês',1],monit:['Monitoramento (MB)',10],
+ pFund:['Fundadores · R$ 497',1],pStd:['Standard · R$ 597',1],pPerf:['Performance · R$ 997',1],pExc:['Exclusividade · R$ 1.497',1],
+ metaCli:['Meta de contratos',1],fReun:['Abordagem → reunião (%)',1],fProp:['Reunião → proposta (%)',1],fCont:['Proposta → contrato (%)',1],
+ /* campos agregados do laboratório */
+ acess:['Acessórios e instalação (R$/carro)',10],fixoBase:['Custos fixos (R$/mês)',100],encTot:['Encargos sobre vendas (%)',1]};
+const COMMON={veic:15,porPraca:15,cotasPraca:20,ticket:597,mesesRes:3,bloco50:1000,corr:20,diasSem:5,diasMes:22,pax:1.2,durCorr:15,durAd:15,extra:60,disp:90,aten:50,convLead:.5,convVenda:10,ticketCli:1500,cpmMeta:25,mbVideo:3,atualiz:4,monit:100,pFund:5,pStd:5,pPerf:5,pExc:0,metaCli:15,fReun:20,fProp:50,fCont:50};
+const ENX={...COMMON,tablet:500,suporte:80,cabo:25,carreg:40,outros:45,instal:50,resN:15,kitRes:230,implant:0,conting:0,mot:150,net:30,manut:15,perdas:15,adm:200,sist:0,mkt:0,logi:150,imp:6,com:0,inad:0,ocup:70};
+const PRU={...COMMON,tablet:650,suporte:60,cabo:25,carreg:45,outros:0,instal:40,resN:10,kitRes:0,implant:1800,conting:10,mot:150,net:29.9,manut:25,perdas:10,adm:1000,sist:350,mkt:450,logi:0,imp:6,com:8,inad:2,ocup:70};
+const PRE={enxuto:{n:'Enxuto',v:ENX},prudente:{n:'Prudente',v:PRU},otimista:{n:'Otimista (carteira cheia, custos enxutos)',v:{...ENX,ocup:100}}};
+const KEY='pau-premissas-v1',CKEY='pau-checklist-v1';
+let S={...PRU},cen='prudente';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v){S={...PRU,...s.v};cen=s.c||''}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:S,c:cen}))}catch(e){}};
+/* ---------- modelo ---------- */
+function M(p){
+ const o={};const v=Math.max(1,p.veic);
+ o.kit=p.tablet+p.suporte+p.cabo+p.carreg+p.outros+p.instal;o.acessCar=o.kit-p.tablet;
+ o.reservas=p.resN>0?Math.ceil(v/p.resN):0;
+ o.capRes=o.reservas*p.tablet;o.capKit=o.reservas*p.kitRes;
+ o.sub=v*o.kit+o.capRes+o.capKit+p.implant;o.capCont=o.sub*p.conting/100;o.capex=o.sub+o.capCont;o.capexCar=o.capex/v;
+ o.varCar=p.mot+p.net+p.manut+p.perdas;
+ o.extraEsc=Math.max(0,Math.ceil(v/50)-1)*p.bloco50;
+ o.fixoBase=p.adm+p.sist+p.mkt+p.logi;o.fixo=o.fixoBase+o.extraEsc;
+ o.opex=v*o.varCar+o.fixo;o.opexCar=o.opex/v;
+ o.pracas=v/p.porPraca;o.capCotas=o.pracas*p.cotasPraca;o.cotas=o.capCotas*p.ocup/100;o.cotasR=Math.round(o.cotas);
+ o.rec=o.cotas*p.ticket;o.recAno=o.rec*12;o.recCap=o.capCotas*p.ticket;o.recCapAno=o.recCap*12;
+ o.encP=p.imp+p.com+p.inad;o.enc=o.rec*o.encP/100;o.custoTot=o.opex+o.enc;
+ o.res=o.rec-o.opex-o.enc;o.resAno=o.res*12;o.margem=o.rec>0?o.res/o.rec*100:NaN;
+ o.payback=o.res>0?o.capex/o.res:NaN;o.giro=o.opex*p.mesesRes;o.capital=o.capex+o.giro;
+ o.liqCota=p.ticket*(1-o.encP/100);o.be=o.liqCota>0?Math.ceil(o.opex/o.liqCota-1e-9):NaN;
+ o.recFull=o.recCap;o.resFull=o.recCap*(1-o.encP/100)-o.opex;o.paybackFull=o.resFull>0?o.capex/o.resFull:NaN;
+ o.corrDia=v*p.corr;o.corrSem=o.corrDia*p.diasSem;o.corrMes=o.corrDia*p.diasMes;o.corrAno=o.corrSem*52;
+ o.passDia=o.corrDia*p.pax;o.passSem=o.corrSem*p.pax;o.passMes=o.corrMes*p.pax;o.passAno=o.corrAno*p.pax;o.horasMes=o.corrMes*p.durCorr/60;
+ o.vp=Math.min(v,p.porPraca);o.corrMesP=o.vp*p.corr*p.diasMes;
+ o.loop=p.cotasPraca*p.durAd+p.extra;o.loopMin=o.loop/60;o.reps=o.loop>0?p.durCorr*60/o.loop:0;
+ o.eleg=o.corrMesP*p.disp/100;o.repro=o.eleg*o.reps;o.expo=o.repro*p.pax;o.views=o.expo*p.aten/100;
+ o.expoMax=p.cotasPraca*p.durAd>0?o.corrMesP*(p.durCorr*60/(p.cotasPraca*p.durAd))*p.pax:0;
+ o.leads=o.eleg*p.pax*p.convLead/100;o.cpm=p.ticket/o.expo*1000;o.cpv=p.ticket/o.views;o.cpl=p.ticket/o.leads;
+ o.clientes=o.leads*p.convVenda/100;o.cac=p.ticket/o.clientes;o.recCli=o.clientes*p.ticketCli;o.roas=o.recCli/p.ticket;o.metaEq=o.expo/1000*p.cpmMeta;
+ o.mbTab=p.cotasPraca*p.mbVideo*p.atualiz+p.monit;o.gbFrota=o.mbTab*v/1000;o.pctFranq=o.mbTab/10;o.netTot=p.net*v;
+ o.cliCart=p.pFund+p.pStd+p.pPerf+p.pExc;o.cotasCart=p.pFund+p.pStd+2*p.pPerf+2*p.pExc;o.recCart=497*p.pFund+597*p.pStd+997*p.pPerf+1497*p.pExc;o.recCotaCart=o.cotasCart?o.recCart/o.cotasCart:NaN;
+ const cf=p.fReun*p.fProp*p.fCont/1e6;o.convTot=cf*100;o.prosp=cf>0?Math.ceil(p.metaCli/cf-1e-9):NaN;
+ o.provMes=v*(p.manut+p.perdas);o.provAno=o.provMes*12;
+ o.horasMot=p.mot/13.9;
+ const ramp=[.25,.45,.65,.8,.9];let acc=-o.capex;o.cash=[];o.paybackIni=NaN;
+ for(let m=1;m<=36;m++){const r=m<=5?ramp[m-1]:1,rv=o.rec*r,rs=rv*(1-o.encP/100)-o.opex,prev=acc;acc+=rs;o.cash.push({m,r,rv,rs,acc});if(isNaN(o.paybackIni)&&prev<0&&acc>=0)o.paybackIni=m-1+(-prev)/(acc-prev)}
+ return o;
+}
+const tier=n=>n<=5?150:n<=10?140:n<=20?130:n<=50?120:n<=75?110:100;
+let O={};
+/* ---------- inputs ---------- */
+const AGG={acess:{get:()=>S.suporte+S.cabo+S.carreg+S.outros+S.instal,keys:['suporte','cabo','carreg','outros','instal']},
+ fixoBase:{get:()=>S.adm+S.sist+S.mkt+S.logi,keys:['adm','sist','mkt','logi']},
+ encTot:{get:()=>S.imp+S.com+S.inad,keys:['imp','com','inad']}};
+function setAgg(k,val){const a=AGG[k],cur=a.get();if(cur>0){const f=val/cur;a.keys.forEach(x=>S[x]=Math.round(S[x]*f*100)/100)}else S[a.keys[0]]=val}
+$$('.inp').forEach(box=>{box.innerHTML=box.dataset.keys.split(',').map(k=>{const m=META[k];return`<div class="f"><label for="i-${k}-${Math.random().toString(36).slice(2,7)}">${m[0]}</label><input type="number" inputmode="decimal" data-k="${k}" step="${m[1]}" min="${m[2]??0}"></div>`}).join('');box.querySelectorAll('.f').forEach(f=>{const l=f.querySelector('label'),i=f.querySelector('input');i.id=l.htmlFor})});
+const inputs=$$('input[data-k]');
+function syncInputs(skip){inputs.forEach(i=>{if(i===skip)return;const k=i.dataset.k;const v=AGG[k]?AGG[k].get():S[k];i.value=Math.round(v*100)/100})}
+inputs.forEach(i=>i.addEventListener('input',()=>{const k=i.dataset.k;let v=parseFloat(i.value);if(!Number.isFinite(v))return;const mn=+(i.min||0);if(v<mn)v=mn;if(AGG[k])setAgg(k,v);else S[k]=v;cen='';syncInputs(i);calc()}));
+/* cenários e frota */
+$$('.seg.scen').forEach(s=>s.innerHTML=Object.entries(PRE).map(([k,p])=>`<button data-cen="${k}">${k==='otimista'?'Otimista':p.n}</button>`).join(''));
+$$('.seg.fleet').forEach(s=>s.innerHTML='<span class="note" style="align-self:center">Frota:</span>'+[6,15,30,50,100,150,300].map(n=>`<button data-veic="${n}">${n} carros</button>`).join(''));
+function setCen(k){S={...PRE[k].v};cen=k;syncInputs();calc()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cen)setCen(b.dataset.cen);
+ if(b.dataset.veic){S.veic=+b.dataset.veic;syncInputs();calc()}
+ if(b.dataset.act==='reset')setCen(cen&&PRE[cen]?cen:'prudente');
+ if(b.dataset.act==='csv')csv();});
+/* ---------- tabelas ---------- */
+const T=(head,rows,o={})=>`<table class="${o.cls||'stack sm'}"><thead><tr>${head.map((h,i)=>`<th${o.num&&o.num.includes(i)?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.cls?` class="${r.cls}"`:''}>${(r.c||r).map((c,i)=>`<td data-l="${head[i]}"${o.num&&o.num.includes(i)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sg=v=>`<span class="${v<0?'neg':'pos'}">${R(v,0)}</span>`;
+const hb=(el,items,fmt)=>{const mx=Math.max(...items.map(x=>Math.abs(x.v)),1e-9);$(el).innerHTML=items.map(x=>`<div class="r${x.me?' me':''}"><span>${x.l}</span><span class="tr"><i style="width:${Math.max(0,x.v)/mx*100}%${x.c?';background:'+x.c:''}"></i></span><span class="v">${fmt(x.v)}</span></div>`).join('')};
+const TABS=[['Multi M8 4G','Novo',440.10],['Galaxy Tab A7 Lite 4G','Seminovo (meta)',500],['Tablet Android 4G','Seminovo prudente',650],['Galaxy Tab A9 4G','Novo',849],['Galaxy Tab A9 4G','Novo (outra oferta)',1234.05]];
+const SYS=[['AbleSign','Gratuito',0,'R$'],['FreeKiosk','≈ €1/tela',1,'€'],['DigitalSignage.com','US$ 3/tela',3,'US$'],['Xibo Cloud','US$ 4,90/tela',4.9,'US$'],['Yodeck','US$ 8/tela',8,'US$'],['OptiSigns','US$ 10/tela',10,'US$']];
+function render(){
+ const v=S.veic;
+ $('#tabTable').innerHTML=T(['Modelo','Condição','Preço',`${nf(v)} unidades`,'Investimento total','Por carro'],TABS.map(([m,c,p])=>{const x=M({...S,tablet:p});return{cls:Math.abs(p-S.tablet)<.01?'me':'',c:[`<b>${m}</b>`,c,R(p),R(p*v),R(x.capex),R(x.capexCar)]}}),{num:[2,3,4,5]});
+ $('#sysTable').innerHTML=T(['Plataforma','Preço inicial',`${nf(v)} telas/mês`],SYS.map(([n,pp,u,cur])=>[`<b>${n}</b>`,pp,u?cur+' '+nf(u*v,2):'R$ 0']),{num:[2]});
+ const cap=[['Tablets',`${nf(v)} × ${R(S.tablet,0)}`,v*S.tablet],['Suportes',`${nf(v)} × ${R(S.suporte,0)}`,v*S.suporte],['Cabos USB',`${nf(v)} × ${R(S.cabo,0)}`,v*S.cabo],['Carregadores',`${nf(v)} × ${R(S.carreg,0)}`,v*S.carreg],['Películas, organizadores e chips',`${nf(v)} × ${R(S.outros,0)}`,v*S.outros],['Instalação',`${nf(v)} × ${R(S.instal,0)}`,v*S.instal],['Tablets reserva',`${nf(O.reservas)} × ${R(S.tablet,0)}`,O.capRes],['Kits de reposição',`${nf(O.reservas)} × ${R(S.kitRes,0)}`,O.capKit],['Implantação e jurídico','—',S.implant],['Contingência',`${nf(S.conting,0)}%`,O.capCont]].filter(r=>r[2]>0);
+ $('#capexTable').innerHTML=T(['Item','Quantidade','Total'],[...cap.map(r=>[r[0],r[1],R(r[2])]),{cls:'t',c:['Investimento total','',R(O.capex)]}],{num:[2]});
+ $('#scenCapex').innerHTML=T(['Cenário','Investimento','Custo/mês','Capital c/ reserva'],['enxuto','prudente'].map(k=>{const x=M({...PRE[k].v,veic:v});return[PRE[k].n,R(x.capex,0),R(x.opex,0),R(x.capital,0)]}),{num:[1,2,3]});
+ const op=[['Motoristas',v*S.mot],['Internet',v*S.net],['Manutenção',v*S.manut],['Perdas e furtos',v*S.perdas],['Administração',S.adm],['Sistemas',S.sist],['Marketing',S.mkt],['Logística',S.logi],['Estrutura de escala',O.extraEsc]].filter(r=>r[1]>0);
+ $('#opexTable').innerHTML=T(['Despesa','Mensal','Participação'],[...op.map(r=>[r[0],R(r[1]),nf(r[1]/O.opex*100,1)+'%']),{cls:'t',c:['Custo antes de encargos',R(O.opex),'100%']},[`Encargos (${nf(O.encP,1)}% de ${R(O.rec,0)})`,R(O.enc),'']],{num:[1,2]});
+ hb('#opexBars',op.map(r=>({l:r[0],v:r[1],me:r[0]==='Motoristas'})),x=>R(x,0));
+ $('#motTable').innerHTML=T(['Veículos','R$ 100/carro','R$ 150/carro','R$ 200/carro',`Atual (${R(S.mot,0)})`,'Por ano (atual)'],[6,15,30,50,100,300].map(n=>({cls:n===v?'me':'',c:[nf(n),R(n*100,0),R(n*150,0),R(n*200,0),R(n*S.mot,0),R(n*S.mot*12,0)]})),{num:[1,2,3,4,5]});
+ hb('#labBars',[{l:'Faturamento',v:O.rec},{l:'Custos operacionais',v:O.opex,c:'var(--mut)'},{l:'Encargos',v:O.enc,c:'var(--mut)'},{l:'Resultado',v:Math.max(0,O.res),me:true}],x=>R(x,0));
+ $('#paxTable').innerHTML=T(['Período','1 pass.','1,2 pass.','1,5 pass.',`Atual (${nf(S.pax,1)})`],[['Dia',O.corrDia],['Semana',O.corrSem],['Mês',O.corrMes],['Ano',O.corrAno]].map(([l,c])=>[l,nf(c),nf(c*1.2),nf(c*1.5),`<b>${nf(c*S.pax)}</b>`]),{num:[1,2,3,4]});
+ $('#cycleTable').innerHTML=T(['Anunciantes','Ciclo','Repetições','Exposições por cota'],[10,15,20,25,30,40].map(n=>{const x=M({...S,cotasPraca:n});return{cls:n===S.cotasPraca?'me':'',c:[nf(n),nf(x.loopMin,2)+' min',nf(x.reps,1)+'×',nf(x.expo)]}}),{num:[1,2,3]});
+ const tks=[397,497,597,697,797,997,1497];
+ hb('#cpmBars',[{l:'Meta Ads (referência)',v:S.cpmMeta,c:'var(--mut)'},{l:'In Rides Ouro',v:43.33,c:'var(--mut)'},...[397,597,797,997].map(t=>({l:`Nossa rede · ${R(t,0)}`,v:t/O.expo*1000,me:t===S.ticket}))],x=>R(x,2));
+ $('#cpmTable').innerHTML=T(['Mensalidade','CPM máximo','CPM no cenário','Custo/exposição'],tks.map(t=>({cls:t===S.ticket?'me':'',c:[R(t,0),R(t/O.expoMax*1000),R(t/O.expo*1000),R(t/O.expo,3)]})),{num:[0,1,2,3]});
+ $('#atTable').innerHTML=T(['Atenção','Views','Custo/view'],[10,25,50,75,100].map(a=>({cls:a===S.aten?'me':'',c:[a+'%',nf(O.expo*a/100),R(S.ticket/(O.expo*a/100),3)]})),{num:[1,2],cls:'sm'});
+ $('#leadTable').innerHTML=T(['Conversão','Leads','CPL'],[.1,.25,.5,1,2].map(c=>{const l=O.eleg*S.pax*c/100;return{cls:c===S.convLead?'me':'',c:[nf(c,2)+'%',nf(l,0),R(S.ticket/l)]}}),{num:[1,2],cls:'sm'});
+ const w=$('#capWarn');w.hidden=O.cotasCart<=S.cotasPraca;w.textContent=`A carteira ocupa ${nf(O.cotasCart)} cotas, acima da capacidade de ${nf(S.cotasPraca)}. Reduza planos de 2 cotas ou abra outra praça.`;
+ const n0=Math.round(O.cotas);
+ $('#ticketTable').innerHTML=T(['Ticket','Receita/mês','Resultado/mês','Margem'],[397,497,597,697,797,997].map(t=>{const rv=n0*t,rs=rv*(1-O.encP/100)-O.opex;return{cls:t===S.ticket?'me':'',c:[R(t,0),R(rv,0),sg(rs),rv?nf(rs/rv*100,1)+'%':'—']}}),{num:[0,1,2,3]});
+ $('#beTable').innerHTML=T(['Ticket por cota',`Enxuto (${nf(v)} carros)`,`Prudente (${nf(v)} carros)`,'Cenário ativo'],[397,497,597,697,797,997,1497].map(t=>{const e=M({...ENX,veic:v,ticket:t}).be,p=M({...PRU,veic:v,ticket:t}).be,a=M({...S,ticket:t}).be;return{cls:t===S.ticket?'me':'',c:[R(t,0),nf(e),nf(p),`<b>${nf(a)}</b>`]}}),{num:[1,2,3]});
+ const a6=M({...S,veic:6,ticket:Math.round(S.ticket*6/15)}),a15=M({...S,veic:15});
+ $('#cmpTable').innerHTML=T(['Indicador','6 carros','15 carros'],[['Investimento inicial',R(a6.capex,0),R(a15.capex,0)],['Custo mensal',R(a6.opex,0),R(a15.opex,0)],[`Capital com ${nf(S.mesesRes)} meses de reserva`,R(a6.capital,0),R(a15.capital,0)],['Corridas por dia',nf(a6.corrDia),nf(a15.corrDia)],['Passagens por mês',nf(a6.passMes),nf(a15.passMes)],['Ticket por cota',R(Math.round(S.ticket*6/15),0),R(S.ticket,0)],['Cotas vendidas',nf(a6.cotas,1),nf(a15.cotas,1)],['Faturamento mensal',R(a6.rec,0),R(a15.rec,0)],['Resultado mensal',sg(a6.res),sg(a15.res)],['Payback em regime',FMT.mes(a6.payback),FMT.mes(a15.payback)]],{num:[1,2]});
+ const fl=[6,15,30,60,100,150,300].map(n=>({n,x:M({...S,veic:n})}));
+ $('#scaleTable').innerHTML=T(['Frota','Investimento','Capital c/ reserva','Receita/mês','Resultado/mês'],fl.map(({n,x})=>({cls:n===v?'me':'',c:[nf(n),RK(x.capex),RK(x.capital),RK(x.rec),sg(x.res)]})),{num:[1,2,3,4]});
+ $('#cashTable').innerHTML=T(['Mês','Meta','Receita','Resultado','Acumulado'],O.cash.slice(0,12).map(c=>[c.m,nf(c.r*100)+'%',R(c.rv,0),sg(c.rs),sg(c.acc)]),{num:[1,2,3,4],cls:'stack sm'});
+ const fn=[['Empresas abordadas',O.prosp],['Reuniões',O.prosp*S.fReun/100],['Propostas',O.prosp*S.fReun/100*S.fProp/100],['Contratos',O.prosp*S.fReun/100*S.fProp/100*S.fCont/100]];
+ hb('#funnelBars',fn.map((f,i)=>({l:f[0],v:f[1],me:i===3})),x=>nf(Math.round(x)));
+ const opt=[['Piloto enxuto · 6 carros, com reserva',M({...ENX,veic:6}).capital],['Enxuto · 15 carros, sem reserva',M({...ENX,veic:15}).capex],['Enxuto · 15 carros, com reserva',M({...ENX,veic:15}).capital],['Prudente · 15 carros, com reserva',M({...PRU,veic:15}).capital]];
+ $('#capTable').innerHTML=T(['Modalidade','Capital'],opt.map(r=>[r[0],R(r[1])]),{num:[1]});
+ $('#potTable').innerHTML=T(['Fase','Frota','Receita/mês','Resultado/mês','Capital c/ reserva'],[['Piloto',15],['Expansão',60],['Consolidação',300]].map(([l,n])=>{const x=M({...PRU,veic:n});return[l,nf(n),R(x.rec,0),sg(x.res),R(x.capital,0)]}),{num:[1,2,3,4]});
+ hb('#useBars',[{l:'Equipamentos e implantação',v:O.sub},{l:'Contingência',v:O.capCont,c:'var(--mut)'},{l:'Reserva operacional',v:O.giro,me:true}],x=>R(x,0)+` · ${nf(x/O.capital*100,1)}%`);
+ draws.forEach(d=>d());
+ $$('.seg.scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cen===cen));
+ $$('.seg.fleet button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.veic===v));
+}
+function calc(){
+ O=M(S);Object.assign(O,S);
+ O.cenNome=cen&&PRE[cen]?PRE[cen].n:'Personalizado';
+ O.carmidia=tier(S.veic)*S.veic;O.carmidiaDif=O.carmidia>0?(1-S.ticket/O.carmidia)*100:NaN;
+ O.capPrudK=M({...PRU,veic:15}).capital;
+ $$('[data-o]').forEach(e=>{const val=O[e.dataset.o];const f=FMT[e.dataset.f||'t'];e.textContent=f?f(val):val});
+ render();save();
+}
+/* ---------- gráficos ---------- */
+function vbar(el,cats,series,line){
+ const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const ml=W<500?62:78,mr=14,mt=34,mb=28;
+ const all=[...series.flatMap(s=>s.v),...(line?line.v:[])];let lo=Math.min(0,...all),hi=Math.max(0,...all);if(hi-lo<1)hi=lo+1;
+ const r=(hi-lo)/4,p=10**Math.floor(Math.log10(r)),n=r/p,st=(n<1.5?1:n<3.5?2:n<7.5?5:10)*p;
+ lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb),bw=(W-ml-mr)/cats.length,gw=bw*.72,w=gw/series.length;
+ let g='';
+ for(let v=lo;v<=hi+1e-6;v+=st)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v)<1e-6?1.5:1}"${Math.abs(v)<1e-6?' style="stroke:var(--ink)"':''}/><text x="${ml-8}" y="${y(v)+4}" text-anchor="end">${RK(v)}</text>`;
+ cats.forEach((c,i)=>{const x0=ml+i*bw+(bw-gw)/2;series.forEach((s,j)=>{const v=s.v[i],y0=y(Math.max(v,0)),h=Math.abs(y(v)-y(0));g+=`<rect x="${x0+j*w+1}" y="${y0}" width="${Math.max(1,w-2)}" height="${Math.max(h,.5)}" rx="3" fill="${typeof s.c==='function'?s.c(v):s.c}"><title>${s.n} · ${c}: ${R(v,0)}</title></rect>`});g+=`<text x="${ml+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${c}</text>`});
+ if(line){const pts=line.v.map((v,i)=>[ml+i*bw+bw/2,y(v)]);g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--ink)"/>`).join('')}
+ let lx=ml;[...series,...(line?[{n:line.n,c:'var(--ink)',ln:1}]:[])].forEach(s=>{const c=typeof s.c==='function'?s.c(1):s.c;g+=s.ln?`<line x1="${lx}" x2="${lx+16}" y1="14" y2="14" stroke="${c}" stroke-width="2.5"/>`:`<rect x="${lx}" y="8" width="12" height="12" rx="3" fill="${c}"/>`;g+=`<text x="${lx+20}" y="18" style="fill:var(--ink)">${s.n}</text>`;lx+=20+s.n.length*7.2+18});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+}
+const draws=[
+ ()=>{const ns=[5,7,10,12,14,15,18,20];vbar($('#figAnunc'),ns.map(String),[{n:'Faturamento',c:'var(--blue)',v:ns.map(n=>n*S.ticket)},{n:'Resultado parcial',c:v=>v<0?'var(--bad)':'var(--pink)',v:ns.map(n=>n*S.ticket*(1-O.encP/100)-O.opex)}])},
+ ()=>{const ns=[6,15,30,60,100,150,300],xs=ns.map(n=>M({...S,veic:n}));vbar($('#figScale'),ns.map(String),[{n:'Faturamento',c:'var(--blue)',v:xs.map(x=>x.rec)},{n:'Resultado',c:v=>v<0?'var(--bad)':'var(--pink)',v:xs.map(x=>x.res)}])},
+ ()=>{const c=O.cash.slice(0,24);vbar($('#figCash'),c.map(x=>x.m%3===0||x.m===1?'M'+x.m:''),[{n:'Resultado do mês',c:v=>v<0?'var(--bad)':'var(--pink)',v:c.map(x=>x.rs)}],{n:'Caixa acumulado',v:c.map(x=>x.acc)})}];
+new ResizeObserver(()=>draws.forEach(d=>d())).observe($('#deck'));
+/* ---------- checklist ---------- */
+const CHK=['Validação jurídica e contratual concluída','Instalação segura aprovada','Reprodução offline e monitoramento funcionando','Disponibilidade de pelo menos 90%','Carteira acima do ponto de equilíbrio','Dois meses de resultado positivo','Intenção de renovação validada','Reserva de caixa para expandir'];
+let ck=[];try{ck=JSON.parse(localStorage.getItem(CKEY)||'[]')}catch(e){}
+$('#checklist').innerHTML=CHK.map((t,i)=>`<label><input type="checkbox" data-c="${i}"${ck[i]?' checked':''}>${t}</label>`).join('');
+const ckCount=()=>{$('#chkCount').textContent=`· ${ck.filter(Boolean).length}/${CHK.length}`};ckCount();
+$('#checklist').addEventListener('change',e=>{ck[+e.target.dataset.c]=e.target.checked;try{localStorage.setItem(CKEY,JSON.stringify(ck))}catch(x){}ckCount()});
+/* ---------- notas ---------- */
+$('#scores').innerHTML=[['Potencial de receita recorrente',9],['Facilidade de validação',9],['Potencial tecnológico',9],['Escalabilidade',8],['Investimento inicial acessível',8],['Facilidade operacional',6],['Barreira de entrada atual',5],['Previsibilidade de demanda antes do piloto',4]].map(([l,n])=>`<div class="score"><span>${l}</span><span class="tr"><i style="width:${n*10}%;${n<6?'background:var(--pink)':''}"></i></span><b>${n}/10</b></div>`).join('');
+/* ---------- CSV ---------- */
+function csv(){
+ const q=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):'"'+String(v).replace(/"/g,'""')+'"';
+ const rows=[['Tipo','Chave','Descrição','Valor']];
+ Object.keys(META).filter(k=>!AGG[k]).forEach(k=>rows.push(['Premissa',k,META[k][0],S[k]]));
+ [['capex','Investimento inicial'],['capital','Capital com reserva'],['opex','Custo operacional mensal'],['rec','Faturamento mensal'],['enc','Encargos'],['res','Resultado mensal parcial'],['margem','Margem (%)'],['be','Ponto de equilíbrio (cotas)'],['payback','Payback em regime (meses)'],['paybackIni','Payback desde o início (meses)'],['corrMes','Corridas por mês'],['passMes','Passagens por mês'],['expo','Exposições por cota'],['cpm','CPM'],['cpl','CPL'],['cac','CAC de mídia']].forEach(([k,l])=>rows.push(['Calculado',k,l,O[k]]));
+ O.cash.slice(0,24).forEach(c=>rows.push(['Fluxo de caixa','mes'+c.m,`Mês ${c.m}: resultado / acumulado`,`${q(c.rs)} / ${q(c.acc)}`]));
+ const txt='﻿'+rows.map(r=>r.map(x=>typeof x==='string'&&x.includes(' / ')&&r[0]==='Fluxo de caixa'?'"'+x+'"':q(x)).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download='proposta-anuncio-premissas.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+/* ---------- navegação ---------- */
+function fit(){const st=innerWidth>=900&&innerHeight>=520;root.classList.toggle('st',st);root.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900))}
+fit();addEventListener('resize',fit);
+const slides=$$('.slide');let cur=0;
+$('#menuList').innerHTML=slides.map((s,i)=>`<li><a href="#${i+1}">${s.dataset.t}</a></li>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ $('#prog').style.width=((cur+1)/slides.length*100)+'%';$('#ttl').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset.t}`;
+ $$('#menuList li').forEach((l,k)=>l.classList.toggle('on',k===cur));
+ if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));requestAnimationFrame(()=>draws.forEach(d=>d()))}
+const fromHash=()=>{const n=parseInt(location.hash.slice(1));go(isNaN(n)?0:n-1)};
+addEventListener('hashchange',()=>{fromHash();menu(false)});
+const menu=o=>{$('#menu').hidden=!o;if(o)$('#menuClose').focus()};
+$('#menuBtn').onclick=()=>menu(true);$('#menuClose').onclick=()=>menu(false);$('#menu').onclick=e=>{if(e.target.id==='menu')menu(false)};
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+const fsT=()=>{try{document.fullscreenElement?document.exitFullscreen():root.requestFullscreen().catch(()=>{})}catch(e){}};$('#fs').onclick=fsT;
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='Escape')return menu(false);if(!$('#menu').hidden)return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ if(e.key==='f'||e.key==='F')fsT();if(e.key==='m'||e.key==='M')menu(true);if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+let tx=null,ty=0;
+addEventListener('touchstart',e=>{if(e.target.closest('input,.scroll,.panel,button')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null});
+syncInputs();calc();fromHash();
+}
+</script>
+</body>
+</html>
