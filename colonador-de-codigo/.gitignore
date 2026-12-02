@@ -1,0 +1,5 @@
+# Alvos e evidências costumam ser grandes ou de terceiros: não versionar.
+alvos/*
+!alvos/.gitkeep
+evidencias/*
+!evidencias/.gitkeep
