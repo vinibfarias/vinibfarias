@@ -3,7 +3,11 @@
     "rea": {
       "command": "npx",
       "args": ["-y", "rea-agents@7.0.0", "mcp"],
-      "env": { "JAVA_HOME": "/usr/lib/jvm/java-21-openjdk-amd64" }
+      "env": {
+        "JAVA_HOME": "/usr/lib/jvm/java-25-openjdk-amd64",
+        "GHIDRA_INSTALL_DIR": "/opt/rea-tools/ghidra_12.2_PUBLIC",
+        "REA_JADX_MCP_JAR": "/opt/rea-tools/jadx-headless-mcp-0.8.0-all.jar"
+      }
     }
   }
 }

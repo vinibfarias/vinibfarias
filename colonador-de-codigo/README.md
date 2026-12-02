@@ -63,18 +63,27 @@ colonador-de-codigo/
 Verificado nesta sessão:
 
 - ✅ `rea` 7.0.0 instalado globalmente; `rea mcp doctor` saudável (274 ferramentas, 6 prompts)
-- ✅ Registrado no Claude Code (MCP + skill) e `.mcp.json` do repositório
-- ✅ Ferramentas auxiliares: `objdump`, `gdb`, `yara`, `binwalk`, `tshark`, `apktool`, `wabt`, Java 21
-- ✅ Testado: `inspect-binary-hardening` no exemplo em C e `analyze-javascript-application` no exemplo JS
-- ⚠️ **Ghidra não instalado** (o download pelo GitHub foi bloqueado no ambiente). Sem ele
-  não há decompilação de binários nativos. Para habilitar: baixe Ghidra 12.2+ de
-  <https://github.com/NationalSecurityAgency/ghidra/releases>, extraia e defina
-  `GHIDRA_INSTALL_DIR=/caminho/ghidra_12.x_PUBLIC`.
-- ⚠️ JADX (decompilar métodos Android) também não está instalado — veja `rea doctor`.
+- ✅ Registrado no Claude Code (MCP + skill) e no `.mcp.json` do repositório
+- ✅ **Ghidra 12.2** em `/opt/rea-tools/ghidra_12.2_PUBLIC`, com **JDK 25**: decompilação nativa
+  funcionando (testada no exemplo `hello-c`, onde recuperou o algoritmo da chave)
+- ✅ **JADX** (`jadx-headless-mcp` 0.8.0, SHA-256 conferido) em `/opt/rea-tools/` para decompilar Android
+- ✅ Ferramentas auxiliares: `objdump`, `gdb`, `yara`, `binwalk`, `tshark`, `apktool`, `wabt`
+- ➖ IDA, Hopper e Kuna não instalados: são opcionais e pagos/proprietários; o Ghidra cobre o mesmo papel.
 
-O contêiner da nuvem é temporário: em uma sessão nova, rode
-`bash colonador-de-codigo/scripts/instalar.sh` (ou deixe o `.mcp.json` baixar o
-REA via `npx` automaticamente).
+O Ghidra 12.2 exige **JDK 25** (o Java padrão do contêiner é o 21). A configuração do REA
+(`~/.config/rea/rea.json`) e o `.mcp.json` já apontam para o JDK 25. No terminal, se o
+`rea doctor` reclamar do Java, use `export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64`.
+
+O contêiner da nuvem é temporário. O ambiente "vinibfarias" tem um script de inicialização
+que reinstala tudo em cada sessão nova; se algo faltar, rode
+`bash colonador-de-codigo/scripts/instalar.sh` (idempotente, confere SHA-256 dos downloads).
+
+Exemplo de decompilação pelo terminal:
+
+```bash
+gcc -O1 -o /tmp/hello colonador-de-codigo/exemplos/hello-c/hello.c
+rea decompile /tmp/hello --procedure main --provider ghidra
+```
 
 ## Uso responsável
 
